@@ -1486,7 +1486,7 @@ export default function MatchReportPage() {
       <div className="min-h-screen bg-white font-mono flex items-center justify-center">
         <div className="text-center">
           <p className="text-xl font-black uppercase mb-4">{t('matchNotFound')}</p>
-          <Link href="/" className="border-2 border-black px-4 py-2 font-bold uppercase hover:bg-[#FFD166]">{t('backToHome')}</Link>
+          <Link href="/" className="border-2 border-black px-4 py-2 font-bold uppercase hover:bg-[#fdc300]">{t('backToHome')}</Link>
         </div>
       </div>
     )
@@ -1509,9 +1509,9 @@ export default function MatchReportPage() {
             <h1 className="text-lg font-black uppercase tracking-widest truncate max-w-[200px] md:max-w-none">
               {match.home_team?.team_name} vs {match.away_team?.team_name}
             </h1>
-            <p className="text-[10px] text-gray-400 uppercase">{tournamentName} &bull; {match.match_date}</p>
+            <p className="text-[10px] text-black/40 uppercase">{tournamentName} &bull; {match.match_date}</p>
           </div>
-          <div className={`text-[10px] font-black border px-2 py-0.5 uppercase ${isFutsal ? 'border-[#06D6A0] text-[#06D6A0]' : 'border-[#FFD166] text-[#FFD166]'}`}>
+          <div className={`text-[10px] font-black border px-2 py-0.5 uppercase ${isFutsal ? 'border-[#fdc300] text-[#fdc300]' : 'border-white text-white'}`}>
             {isFutsal ? 'Futsal' : 'Football'}
           </div>
         </div>
@@ -1529,20 +1529,20 @@ export default function MatchReportPage() {
           </div>
           <div className="text-sm font-black">
             <span className={teamTextClass(match.home_team_id)}>{dbHomeScore}</span>
-            <span className="text-gray-400 mx-1">-</span>
+            <span className="text-black/40 mx-1">-</span>
             <span className={teamTextClass(match.away_team_id)}>{dbAwayScore}</span>
           </div>
         </div>
       </header>
 
       {/* Tabs */}
-      <nav className="border-b-4 border-black bg-[#f1f5f9] flex overflow-x-auto no-scrollbar">
+      <nav className="border-b-4 border-black bg-[#ffffff] flex overflow-x-auto no-scrollbar">
         {tabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`flex items-center gap-2 px-5 py-4 font-black uppercase text-xs whitespace-nowrap border-r-2 border-black transition-all
-              ${activeTab === tab.id ? 'bg-[#FFD166] translate-y-[2px]' : 'hover:bg-white'}`}
+              ${activeTab === tab.id ? 'bg-[#fdc300] translate-y-[2px]' : 'hover:bg-white'}`}
           >
             <tab.icon size={14} /> {t(tab.labelKey)}
           </button>
@@ -1558,10 +1558,10 @@ export default function MatchReportPage() {
             {activeTab === 'SUMMARY' && (
               <div className="space-y-12">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-                  <BrutalistCard color="bg-[#f8fafc]" className="text-center py-10">
+                  <BrutalistCard color="bg-[#ffffff]" className="text-center py-10">
                     <h2 className={`text-3xl font-black uppercase mb-4 tracking-tighter ${teamTextClass(match.home_team_id)}`}>{match.home_team?.team_name}</h2>
                     <div className="text-9xl font-black tracking-tighter">{dbHomeScore}</div>
-                    <div className="mt-6 text-sm font-bold text-gray-600 space-y-2">
+                    <div className="mt-6 text-sm font-bold text-black/60 space-y-2">
                       {stats.home.roster.scorers.map((s, i) => (
                         <div key={i} className="flex items-center justify-center gap-2">
                           <span className={`font-black text-xs border px-1.5 py-0.5 ${teamTextClass(match.home_team_id)} ${teamBorderClass(match.home_team_id)}`}>#{s.jersey}</span>
@@ -1573,12 +1573,12 @@ export default function MatchReportPage() {
                   </BrutalistCard>
                   <div className="flex flex-col items-center justify-center gap-4">
                     <span className="text-5xl font-black bg-black text-white px-8 py-4">FINAL</span>
-                    <span className="font-black text-gray-400 uppercase tracking-[0.2em] text-xs">{match.match_date}</span>
+                    <span className="font-black text-black/40 uppercase tracking-[0.2em] text-xs">{match.match_date}</span>
                   </div>
-                  <BrutalistCard color="bg-[#f8fafc]" className="text-center py-10">
+                  <BrutalistCard color="bg-[#ffffff]" className="text-center py-10">
                     <h2 className={`text-3xl font-black uppercase mb-4 tracking-tighter ${teamTextClass(match.away_team_id)}`}>{match.away_team?.team_name}</h2>
                     <div className="text-9xl font-black tracking-tighter">{dbAwayScore}</div>
-                    <div className="mt-6 text-sm font-bold text-gray-600 space-y-2">
+                    <div className="mt-6 text-sm font-bold text-black/60 space-y-2">
                       {stats.away.roster.scorers.map((s, i) => (
                         <div key={i} className="flex items-center justify-center gap-2">
                           <span className={`font-black text-xs border px-1.5 py-0.5 ${teamTextClass(match.away_team_id)} ${teamBorderClass(match.away_team_id)}`}>#{s.jersey}</span>
@@ -1628,20 +1628,20 @@ export default function MatchReportPage() {
                       <div className="flex gap-4 text-[10px] font-black uppercase mb-4">
                         <div className="flex items-center gap-1"><div className={`w-3 h-3 ${teamBgClass(match.home_team_id)}`}></div> {t('home')}</div>
                         <div className="flex items-center gap-1"><div className={`w-3 h-3 ${teamBgClass(match.away_team_id)}`}></div> {t('away')}</div>
-                        <div className="flex items-center gap-1 italic text-gray-400 ml-auto">* Hover over points</div>
+                        <div className="flex items-center gap-1 italic text-black/40 ml-auto">* Hover over points</div>
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="border-2 border-black bg-white p-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                          <h4 className="text-[10px] font-black uppercase text-gray-400 mb-2 border-b-2 border-black pb-1">Zone Activity</h4>
+                          <h4 className="text-[10px] font-black uppercase text-black/40 mb-2 border-b-2 border-black pb-1">Zone Activity</h4>
                           <div className="flex h-8 border-2 border-black w-full mb-1">
-                            {zoneStats.def > 0 && <div className="bg-[#f8fafc] flex items-center justify-center text-[10px] font-black border-r-2 border-black" style={{ width: `${zoneStats.def}%` }}>{zoneStats.def}%</div>}
-                            {zoneStats.mid > 0 && <div className="bg-[#FFD166] flex items-center justify-center text-[10px] font-black border-r-2 border-black" style={{ width: `${zoneStats.mid}%` }}>{zoneStats.mid}%</div>}
+                            {zoneStats.def > 0 && <div className="bg-[#ffffff] flex items-center justify-center text-[10px] font-black border-r-2 border-black" style={{ width: `${zoneStats.def}%` }}>{zoneStats.def}%</div>}
+                            {zoneStats.mid > 0 && <div className="bg-[#fdc300] flex items-center justify-center text-[10px] font-black border-r-2 border-black" style={{ width: `${zoneStats.mid}%` }}>{zoneStats.mid}%</div>}
                             {zoneStats.att > 0 && <div className="bg-black text-white flex items-center justify-center text-[10px] font-black" style={{ width: `${zoneStats.att}%` }}>{zoneStats.att}%</div>}
                           </div>
-                          <div className="flex justify-between text-[9px] font-black uppercase text-gray-500"><span>Def 3rd</span><span>Mid 3rd</span><span>Att 3rd</span></div>
+                          <div className="flex justify-between text-[9px] font-black uppercase text-black/50"><span>Def 3rd</span><span>Mid 3rd</span><span>Att 3rd</span></div>
                         </div>
                         <div className="border-2 border-black bg-white p-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                          <h4 className="text-[10px] font-black uppercase text-gray-400 mb-2 border-b-2 border-black pb-1">Top Actors</h4>
+                          <h4 className="text-[10px] font-black uppercase text-black/40 mb-2 border-b-2 border-black pb-1">Top Actors</h4>
                           {topActors.map((p, i) => (
                             <div key={i} className="flex justify-between items-center text-xs font-bold uppercase mb-1">
                               <span>#{p.jersey} {p.name}</span>
@@ -1655,12 +1655,12 @@ export default function MatchReportPage() {
                     <div className="space-y-4">
                       <BrutalistCard>
                         <div className="flex items-center justify-between mb-4">
-                          <h4 className="text-[10px] font-black uppercase text-gray-400"><Filter size={12} className="inline" /> Filters</h4>
-                          <button onClick={() => { setDistTeam('ALL'); setDistPlayer('ALL'); setDistAction('ALL'); setDistOutcome('ALL'); setDistType('ALL'); setDistZone('ALL'); setMinMinute(0); setMaxMinute(absoluteMaxMinute) }} className="text-[10px] font-black uppercase border-2 border-black px-2 py-0.5 hover:bg-[#06D6A0]">Reset</button>
+                          <h4 className="text-[10px] font-black uppercase text-black/40"><Filter size={12} className="inline" /> Filters</h4>
+                          <button onClick={() => { setDistTeam('ALL'); setDistPlayer('ALL'); setDistAction('ALL'); setDistOutcome('ALL'); setDistType('ALL'); setDistZone('ALL'); setMinMinute(0); setMaxMinute(absoluteMaxMinute) }} className="text-[10px] font-black uppercase border-2 border-black px-2 py-0.5 hover:bg-[#fdc300]">Reset</button>
                         </div>
                         <div className="space-y-3 text-xs font-bold uppercase">
                           <div>
-                            <label className="block mb-1 text-gray-500">Team</label>
+                            <label className="block mb-1 text-black/50">Team</label>
                             <select className="w-full border-2 border-black p-1.5 font-black text-xs" value={distTeam} onChange={e => { setDistTeam(e.target.value); setDistPlayer('ALL') }}>
                               <option value="ALL">All</option>
                               <option value={match.home_team_id}>{match.home_team?.team_name}</option>
@@ -1668,7 +1668,7 @@ export default function MatchReportPage() {
                             </select>
                           </div>
                           <div>
-                            <label className="block mb-1 text-gray-500">Player</label>
+                            <label className="block mb-1 text-black/50">Player</label>
                             <select className="w-full border-2 border-black p-1.5 font-black text-xs" value={distPlayer} onChange={e => setDistPlayer(e.target.value)}>
                               <option value="ALL">All Players</option>
                               {(distTeam === 'ALL' ? lineups : lineups.filter(l => l.team_id === distTeam)).map(p => (
@@ -1677,14 +1677,14 @@ export default function MatchReportPage() {
                             </select>
                           </div>
                           <div>
-                            <label className="block mb-1 text-gray-500">Action</label>
+                            <label className="block mb-1 text-black/50">Action</label>
                             <select className="w-full border-2 border-black p-1.5 font-black text-xs" value={distAction} onChange={e => { setDistAction(e.target.value); setDistOutcome('ALL'); setDistType('ALL') }}>
                               <option value="ALL">All Actions</option>
                               {filterOptions.actions.map(a => <option key={a} value={a}>{a}</option>)}
                             </select>
                           </div>
                           <div>
-                            <label className="block mb-1 text-gray-500">Outcome</label>
+                            <label className="block mb-1 text-black/50">Outcome</label>
                             <select className="w-full border-2 border-black p-1.5 font-black text-xs" value={distOutcome} onChange={e => { setDistOutcome(e.target.value); setDistType('ALL') }}>
                               <option value="ALL">All Outcomes</option>
                               {filterOptions.outcomes.map(o => <option key={o} value={o}>{o}</option>)}
@@ -1692,7 +1692,7 @@ export default function MatchReportPage() {
                           </div>
                           {filterOptions.types.length > 0 && (
                             <div>
-                              <label className="block mb-1 text-gray-500">Type</label>
+                              <label className="block mb-1 text-black/50">Type</label>
                               <select className="w-full border-2 border-black p-1.5 font-black text-xs" value={distType} onChange={e => setDistType(e.target.value)}>
                                 <option value="ALL">All Types</option>
                                 {filterOptions.types.map(t => <option key={t} value={t}>{t}</option>)}
@@ -1700,15 +1700,15 @@ export default function MatchReportPage() {
                             </div>
                           )}
                           <div>
-                            <label className="block mb-1 text-gray-500">Zone</label>
+                            <label className="block mb-1 text-black/50">Zone</label>
                             <div className="flex gap-1">
                               {[['ALL', 'All'], ['DEF', 'Def 3rd'], ['MID', 'Mid 3rd'], ['ATT', 'Att 3rd']].map(([val, lbl]) => (
-                                <button key={val} onClick={() => setDistZone(val)} className={`flex-1 border-2 border-black px-1 py-1 text-[9px] font-black uppercase transition-all ${distZone === val ? 'bg-black text-white' : 'bg-white hover:bg-[#FFD166]'}`}>{lbl}</button>
+                                <button key={val} onClick={() => setDistZone(val)} className={`flex-1 border-2 border-black px-1 py-1 text-[9px] font-black uppercase transition-all ${distZone === val ? 'bg-black text-white' : 'bg-white hover:bg-[#fdc300]'}`}>{lbl}</button>
                               ))}
                             </div>
                           </div>
                           <div>
-                            <label className="block mb-1 text-gray-500">Time (min)</label>
+                            <label className="block mb-1 text-black/50">Time (min)</label>
                             <div className="flex items-center gap-1">
                               <input type="number" className="w-1/2 border-2 border-black p-1" value={minMinute} min={0} max={absoluteMaxMinute} onChange={e => setMinMinute(parseInt(e.target.value) || 0)} />
                               <span>-</span>
@@ -1717,9 +1717,9 @@ export default function MatchReportPage() {
                           </div>
                         </div>
                       </BrutalistCard>
-                      <div className="text-center p-3 border-2 border-dashed border-gray-200">
+                      <div className="text-center p-3 border-2 border-dashed border-black/20">
                         <div className="text-sm font-black">{filteredEvents.length}</div>
-                        <div className="text-[9px] font-bold text-gray-500 uppercase">Filtered Events</div>
+                        <div className="text-[9px] font-bold text-black/50 uppercase">Filtered Events</div>
                       </div>
                     </div>
                   </div>
@@ -1731,7 +1731,7 @@ export default function MatchReportPage() {
                     <div className={`${teamBgClass(match.home_team_id)} text-white flex items-center justify-center font-black text-sm`} style={{ width: `${fieldTiltStats.homeTilt}%` }}>{fieldTiltStats.homeTilt}%</div>
                     <div className={`${teamBgClass(match.away_team_id)} text-white flex items-center justify-center font-black text-sm`} style={{ width: `${fieldTiltStats.awayTilt}%` }}>{fieldTiltStats.awayTilt}%</div>
                   </div>
-                  <div className="flex justify-between text-[10px] font-black uppercase text-gray-500">
+                  <div className="flex justify-between text-[10px] font-black uppercase text-black/50">
                     <span>{match.home_team?.team_name} ({fieldTiltStats.homeActions} actions)</span>
                     <span>{match.away_team?.team_name} ({fieldTiltStats.awayActions} actions)</span>
                   </div>
@@ -1749,18 +1749,18 @@ export default function MatchReportPage() {
                           <h4 className="text-[10px] font-black uppercase mb-3" style={{ color }}>{team}</h4>
                           <div className="flex items-end gap-3 mb-2">
                             <span className="text-4xl font-black">{data.ratio}%</span>
-                            <span className="text-xs font-black uppercase pb-1 text-gray-500">forward passes</span>
+                            <span className="text-xs font-black uppercase pb-1 text-black/50">forward passes</span>
                           </div>
                           <div className="w-full h-3 border-2 border-black mb-3">
                             <div className="h-full" style={{ width: `${data.ratio}%`, backgroundColor: color }} />
                           </div>
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-black uppercase border-2 border-black px-2 py-0.5" style={{ backgroundColor: data.label === 'High' ? '#06D6A0' : data.label === 'Medium' ? '#FFD166' : '#f8fafc' }}>
+                            <span className="text-xs font-black uppercase border-2 border-black px-2 py-0.5" style={{ backgroundColor: data.label === 'High' ? '#006032' : data.label === 'Medium' ? '#fdc300' : '#ffffff', color: data.label === 'High' ? '#ffffff' : '#000000' }}>
                               {data.label} Verticality
                             </span>
-                            <span className="text-[10px] font-bold text-gray-400 uppercase">{data.forward} / {data.total} passes fwd</span>
+                            <span className="text-[10px] font-bold text-black/40 uppercase">{data.forward} / {data.total} passes fwd</span>
                           </div>
-                          <p className="text-[10px] text-gray-400 font-bold uppercase mt-2">
+                          <p className="text-[10px] text-black/40 font-bold uppercase mt-2">
                             {data.label === 'Low' ? 'Moves ball sideways/backwards to create gaps' : data.label === 'Medium' ? 'Balanced mix of forward and lateral play' : 'Direct, vertical approach — plays forward quickly'}
                           </p>
                         </div>
@@ -1773,7 +1773,7 @@ export default function MatchReportPage() {
                   <h3 className="text-xl font-black uppercase border-b-4 border-black inline-block pb-1 mb-6">Average Positions</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                     <div>
-                      <label className="block mb-1 text-[10px] font-black uppercase text-gray-500">Metric</label>
+                      <label className="block mb-1 text-[10px] font-black uppercase text-black/50">Metric</label>
                       <select className="w-full border-2 border-black p-2 font-black text-xs uppercase" value={avgStatType} onChange={e => setAvgStatType(e.target.value)}>
                         <option value="ALL_ACTIONS">All Actions</option>
                         <option value="PASS">Pass Origin</option>
@@ -1783,20 +1783,20 @@ export default function MatchReportPage() {
                       </select>
                     </div>
                     <div>
-                      <label className="block mb-1 text-[10px] font-black uppercase text-gray-500">Players</label>
+                      <label className="block mb-1 text-[10px] font-black uppercase text-black/50">Players</label>
                       <button
                         onClick={() => setAvgStartingXIOnly(prev => !prev)}
                         className={`w-full border-2 border-black p-2 font-black text-xs uppercase transition-all ${
                           avgStartingXIOnly
-                            ? 'bg-black text-[#06D6A0] shadow-none'
-                            : 'bg-white text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-[#FFD166]'
+                            ? 'bg-black text-[#fdc300] shadow-none'
+                            : 'bg-white text-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-[#fdc300]'
                         }`}
                       >
                         {avgStartingXIOnly ? '✓ Starting XI Only' : 'Starting XI Only'}
                       </button>
                     </div>
                     <div className="lg:col-span-2">
-                      <label className="block mb-1 text-[10px] font-black uppercase text-gray-500">Time Range (min)</label>
+                      <label className="block mb-1 text-[10px] font-black uppercase text-black/50">Time Range (min)</label>
                       <div className="flex items-center gap-2">
                         <input type="number" className="w-1/2 border-2 border-black p-2 text-xs font-black" value={avgMinMinute} min={0} max={absoluteMaxMinute} onChange={e => setAvgMinMinute(parseInt(e.target.value) || 0)} />
                         <span className="text-xs font-black">TO</span>
@@ -1818,14 +1818,14 @@ export default function MatchReportPage() {
                           <h5 className="text-[10px] font-black uppercase flex items-center gap-2" style={{ color: side.color }}>
                             {side.team}
                             {avgStartingXIOnly && (
-                              <span className="bg-black text-[#06D6A0] text-[8px] font-black px-1.5 py-0.5 uppercase">XI Active</span>
+                              <span className="bg-black text-[#fdc300] text-[8px] font-black px-1.5 py-0.5 uppercase">XI Active</span>
                             )}
                           </h5>
                           {!avgStartingXIOnly && (
                             <div className="flex gap-1">
-                              <button onClick={() => { if (side.flag === 'HOME') setAvgHomePlayers(side.players.map(p => p.player_id)); else setAvgAwayPlayers(side.players.map(p => p.player_id)) }} className="text-[9px] font-bold uppercase border px-1 hover:bg-gray-100">All</button>
-                              <button onClick={() => { if (side.flag === 'HOME') setAvgHomePlayers(side.players.filter(p => p.starting_xi).map(p => p.player_id)); else setAvgAwayPlayers(side.players.filter(p => p.starting_xi).map(p => p.player_id)) }} className="text-[9px] font-bold uppercase border px-1 hover:bg-[#FFD166]">XI</button>
-                              <button onClick={() => { if (side.flag === 'HOME') setAvgHomePlayers([]); else setAvgAwayPlayers([]) }} className="text-[9px] font-bold uppercase border px-1 hover:bg-gray-100">None</button>
+                              <button onClick={() => { if (side.flag === 'HOME') setAvgHomePlayers(side.players.map(p => p.player_id)); else setAvgAwayPlayers(side.players.map(p => p.player_id)) }} className="text-[9px] font-bold uppercase border px-1 hover:bg-black/10">All</button>
+                              <button onClick={() => { if (side.flag === 'HOME') setAvgHomePlayers(side.players.filter(p => p.starting_xi).map(p => p.player_id)); else setAvgAwayPlayers(side.players.filter(p => p.starting_xi).map(p => p.player_id)) }} className="text-[9px] font-bold uppercase border px-1 hover:bg-[#fdc300]">XI</button>
+                              <button onClick={() => { if (side.flag === 'HOME') setAvgHomePlayers([]); else setAvgAwayPlayers([]) }} className="text-[9px] font-bold uppercase border px-1 hover:bg-black/10">None</button>
                             </div>
                           )}
                         </div>
@@ -1842,7 +1842,7 @@ export default function MatchReportPage() {
                                 className={`text-[10px] font-bold uppercase border-2 px-2 py-0.5 transition-all ${
                                   isActive
                                     ? (side.flag === 'HOME' ? `${teamBgClass(match.home_team_id)} text-white ${teamBorderClass(match.home_team_id)}` : `${teamBgClass(match.away_team_id)} text-white ${teamBorderClass(match.away_team_id)}`)
-                                    : 'bg-white text-black border-black hover:bg-gray-100'
+                                    : 'bg-white text-black border-black hover:bg-black/10'
                                 } ${isStarter ? 'border-solid' : 'border-dashed opacity-70'}`}
                               >
                                 #{p.jersey_no}{isStarter ? '' : '°'}
@@ -1850,7 +1850,7 @@ export default function MatchReportPage() {
                             )
                           })}
                         </div>
-                        <p className="text-[9px] text-gray-400 font-bold mt-2 uppercase">Solid border = Starter · Dashed + ° = Sub</p>
+                        <p className="text-[9px] text-black/40 font-bold mt-2 uppercase">Solid border = Starter · Dashed + ° = Sub</p>
                       </div>
                     ))}
                   </div>
@@ -1865,28 +1865,28 @@ export default function MatchReportPage() {
                 <section>
                   <BrutalistCard>
                     <div className="flex items-center justify-between mb-4">
-                      <h4 className="text-[10px] font-black uppercase text-gray-400"><Filter size={12} className="inline" /> Filters</h4>
-                      <button onClick={() => { setPassHalf('ALL'); setPassZone('ALL'); setPassMinMin(0); setPassMaxMin(absoluteMaxMinute); setPassSelectedPlayer(null) }} className="text-[10px] font-black uppercase border-2 border-black px-2 py-0.5 hover:bg-[#06D6A0]">Reset</button>
+                      <h4 className="text-[10px] font-black uppercase text-black/40"><Filter size={12} className="inline" /> Filters</h4>
+                      <button onClick={() => { setPassHalf('ALL'); setPassZone('ALL'); setPassMinMin(0); setPassMaxMin(absoluteMaxMinute); setPassSelectedPlayer(null) }} className="text-[10px] font-black uppercase border-2 border-black px-2 py-0.5 hover:bg-[#fdc300]">Reset</button>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-bold uppercase">
                       <div>
-                        <label className="block mb-1 text-gray-500">Half</label>
+                        <label className="block mb-1 text-black/50">Half</label>
                         <div className="flex gap-1">
                           {['ALL', '1ST', '2ND'].map(h => (
-                            <button key={h} onClick={() => setPassHalf(h)} className={`flex-1 border-2 border-black p-1.5 font-black text-[11px] ${passHalf === h ? 'bg-black text-white' : 'bg-white hover:bg-[#FFD166]'}`}>{h}</button>
+                            <button key={h} onClick={() => setPassHalf(h)} className={`flex-1 border-2 border-black p-1.5 font-black text-[11px] ${passHalf === h ? 'bg-black text-white' : 'bg-white hover:bg-[#fdc300]'}`}>{h}</button>
                           ))}
                         </div>
                       </div>
                       <div>
-                        <label className="block mb-1 text-gray-500">Zone (by start)</label>
+                        <label className="block mb-1 text-black/50">Zone (by start)</label>
                         <div className="flex gap-1">
                           {[['ALL','All'],['DEF','Def 3rd'],['MID','Mid 3rd'],['ATT','Att 3rd']].map(([k,l]) => (
-                            <button key={k} onClick={() => setPassZone(k)} className={`flex-1 border-2 border-black p-1.5 font-black text-[10px] ${passZone === k ? 'bg-black text-white' : 'bg-white hover:bg-[#FFD166]'}`}>{l}</button>
+                            <button key={k} onClick={() => setPassZone(k)} className={`flex-1 border-2 border-black p-1.5 font-black text-[10px] ${passZone === k ? 'bg-black text-white' : 'bg-white hover:bg-[#fdc300]'}`}>{l}</button>
                           ))}
                         </div>
                       </div>
                       <div>
-                        <label className="block mb-1 text-gray-500">Time Range (min)</label>
+                        <label className="block mb-1 text-black/50">Time Range (min)</label>
                         <div className="flex items-center gap-2">
                           <input type="number" className="w-1/2 border-2 border-black p-1.5 text-xs font-black" value={passMinMin} min={0} max={absoluteMaxMinute} onChange={e => setPassMinMin(parseInt(e.target.value) || 0)} />
                           <span className="text-xs font-black">TO</span>
@@ -1938,7 +1938,7 @@ export default function MatchReportPage() {
                       ]},
                     ].map(section => (
                       <div key={section.title} className="mb-6 last:mb-0">
-                        <h4 className="text-sm font-black uppercase text-gray-400 mb-2 flex items-center gap-2"><Layers size={14} /> {section.title}</h4>
+                        <h4 className="text-sm font-black uppercase text-black/40 mb-2 flex items-center gap-2"><Layers size={14} /> {section.title}</h4>
                         {section.rows.map((row, i) => (
                           <CompareRow
                             key={i}
@@ -1955,7 +1955,7 @@ export default function MatchReportPage() {
                         ))}
                       </div>
                     ))}
-                    <p className="text-[9px] font-bold uppercase text-gray-400 mt-2 border-t-2 border-black pt-2">Values shown as successful / total · success = Successful, Key Pass, Assist · incomplete = Missed, Intercepted, Off-Side</p>
+                    <p className="text-[9px] font-bold uppercase text-black/40 mt-2 border-t-2 border-black pt-2">Values shown as successful / total · success = Successful, Key Pass, Assist · incomplete = Missed, Intercepted, Off-Side</p>
                   </BrutalistCard>
                 </section>
 
@@ -1964,7 +1964,7 @@ export default function MatchReportPage() {
                   <h3 className="text-xl font-black uppercase border-b-4 border-black inline-block pb-1 mb-6">Passing Tempo</h3>
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <BrutalistCard>
-                      <h4 className="text-sm font-black uppercase text-gray-400 mb-3 flex items-center gap-2"><Layers size={14} /> Completed Passes / 5-min</h4>
+                      <h4 className="text-sm font-black uppercase text-black/40 mb-3 flex items-center gap-2"><Layers size={14} /> Completed Passes / 5-min</h4>
                       <IntervalLineChart
                         data={passIntervalSeries.all}
                         yLabel="Completed"
@@ -1976,7 +1976,7 @@ export default function MatchReportPage() {
                       />
                     </BrutalistCard>
                     <BrutalistCard>
-                      <h4 className="text-sm font-black uppercase text-gray-400 mb-3 flex items-center gap-2"><Layers size={14} /> Successful Long Balls / 5-min</h4>
+                      <h4 className="text-sm font-black uppercase text-black/40 mb-3 flex items-center gap-2"><Layers size={14} /> Successful Long Balls / 5-min</h4>
                       <IntervalLineChart
                         data={passIntervalSeries.long}
                         yLabel="Successful"
@@ -1999,7 +1999,7 @@ export default function MatchReportPage() {
                       <button
                         key={side}
                         onClick={() => { setNetTeam(side); setPassSelectedPlayer(null) }}
-                        className={`text-xs font-black uppercase border-2 border-black px-4 py-1.5 transition-all ${netTeam === side ? 'bg-black text-white' : 'bg-white text-black hover:bg-[#FFD166]'}`}
+                        className={`text-xs font-black uppercase border-2 border-black px-4 py-1.5 transition-all ${netTeam === side ? 'bg-black text-white' : 'bg-white text-black hover:bg-[#fdc300]'}`}
                       >
                         {side === 'HOME' ? match.home_team?.team_name : match.away_team?.team_name}
                       </button>
@@ -2019,7 +2019,7 @@ export default function MatchReportPage() {
                       <div className="flex gap-6 text-[10px] font-black uppercase mt-3 flex-wrap">
                         <div className="flex items-center gap-1"><div className={`w-3 h-3 rounded-full ${teamBgClass(match.home_team_id)}`}></div> {match.home_team?.team_name}</div>
                         <div className="flex items-center gap-1"><div className={`w-3 h-3 rounded-full ${teamBgClass(match.away_team_id)}`}></div> {match.away_team?.team_name}</div>
-                        <div className="flex items-center gap-1 text-gray-400 italic ml-auto">* Click a player for breakdown · Hover for details</div>
+                        <div className="flex items-center gap-1 text-black/40 italic ml-auto">* Click a player for breakdown · Hover for details</div>
                       </div>
                     </div>
                     {/* Player breakdown panel */}
@@ -2064,10 +2064,10 @@ export default function MatchReportPage() {
                                 ['Free Kicks', `${ps.freeKickSucc}/${ps.freeKickTot}`],
                                 ['Corners', `${ps.cornerSucc}/${ps.cornerTot}`],
                               ].map((row, i) => row[0] === '—' ? (
-                                <div key={i} className="border-t border-gray-200 my-1.5"></div>
+                                <div key={i} className="border-t border-black/20 my-1.5"></div>
                               ) : (
-                                <div key={i} className={`flex items-center justify-between px-1.5 py-0.5 ${row[2] ? 'bg-[#FFD166]' : ''}`}>
-                                  <span className="text-gray-600">{row[0]}</span>
+                                <div key={i} className={`flex items-center justify-between px-1.5 py-0.5 ${row[2] ? 'bg-[#fdc300]' : ''}`}>
+                                  <span className="text-black/60">{row[0]}</span>
                                   <span>{row[1]}</span>
                                 </div>
                               ))}
@@ -2076,7 +2076,7 @@ export default function MatchReportPage() {
                         )
                       })() : (
                         <div className="flex items-center justify-center h-full min-h-[300px] text-center px-4">
-                          <p className="text-[11px] font-bold uppercase text-gray-400">Click a player on the network to see their pass breakdown here.</p>
+                          <p className="text-[11px] font-bold uppercase text-black/40">Click a player on the network to see their pass breakdown here.</p>
                         </div>
                       )}
                     </BrutalistCard>
@@ -2102,7 +2102,7 @@ export default function MatchReportPage() {
                       teamName={match.away_team?.team_name}
                     />
                   </div>
-                  <p className="text-[9px] font-bold uppercase text-gray-400 mt-3 italic">Cells = completed pass count between the pair · respects the active half / zone / time-range filters · hover for the per-pass timeline</p>
+                  <p className="text-[9px] font-bold uppercase text-black/40 mt-3 italic">Cells = completed pass count between the pair · respects the active half / zone / time-range filters · hover for the per-pass timeline</p>
                 </section>
                 </GatedSection>
 
@@ -2121,20 +2121,20 @@ export default function MatchReportPage() {
                       >
                         <div className="flex items-start justify-between border-b-2 border-black pb-3 mb-4">
                           <div>
-                            <p className="text-[10px] font-black uppercase text-gray-400 tracking-widest">Pass Map</p>
+                            <p className="text-[10px] font-black uppercase text-black/40 tracking-widest">Pass Map</p>
                             <h3 className="text-2xl font-black uppercase tracking-tighter">{passModal.title}</h3>
-                            <p className="text-[10px] font-bold uppercase text-gray-500 mt-1">
+                            <p className="text-[10px] font-bold uppercase text-black/50 mt-1">
                               <span style={{ color: teamHex(match.home_team_id) }}>{match.home_team?.team_name}: {filteredHome.length}</span>
                               {' · '}
                               <span style={{ color: teamHex(match.away_team_id) }}>{match.away_team?.team_name}: {filteredAway.length}</span>
                               {(passHalf !== 'ALL' || passZone !== 'ALL' || passMinMin > 0 || passMaxMin < absoluteMaxMinute) && (
-                                <span className="text-gray-400 italic"> · filters applied</span>
+                                <span className="text-black/40 italic"> · filters applied</span>
                               )}
                             </p>
                           </div>
                           <button
                             onClick={() => setPassModal(null)}
-                            className="border-2 border-black px-3 py-1 font-black text-sm bg-white hover:bg-[#FFD166] shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all"
+                            className="border-2 border-black px-3 py-1 font-black text-sm bg-white hover:bg-[#fdc300] shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all"
                           >✕ CLOSE</button>
                         </div>
                         <GatedSection authed={authed} title={t('heatmaps')} lang={lang}>
@@ -2156,10 +2156,10 @@ export default function MatchReportPage() {
                             showEvents={true}
                           />
                         </div>
-                        <div className="mt-3 pt-2 border-t border-gray-200 flex items-center gap-x-4 gap-y-1 flex-wrap">
-                          <span className="text-[9px] font-bold uppercase text-gray-400">Arrows: start → end</span>
+                        <div className="mt-3 pt-2 border-t border-black/20 flex items-center gap-x-4 gap-y-1 flex-wrap">
+                          <span className="text-[9px] font-bold uppercase text-black/40">Arrows: start → end</span>
                           {PASS_OUTCOME_LEGEND.map(([label, color]) => (
-                            <span key={label} className="inline-flex items-center gap-1 text-[9px] font-black uppercase text-gray-600">
+                            <span key={label} className="inline-flex items-center gap-1 text-[9px] font-black uppercase text-black/60">
                               <span className="inline-block w-3 h-[3px]" style={{ backgroundColor: color }} />
                               {label}
                             </span>
@@ -2180,28 +2180,28 @@ export default function MatchReportPage() {
                 <section>
                   <BrutalistCard>
                     <div className="flex items-center justify-between mb-4">
-                      <h4 className="text-[10px] font-black uppercase text-gray-400"><Filter size={12} className="inline" /> Filters</h4>
-                      <button onClick={() => { setAtkHalf('ALL'); setAtkZone('ALL'); setAtkMinMin(0); setAtkMaxMin(absoluteMaxMinute); setSelectedShotId(null) }} className="text-[10px] font-black uppercase border-2 border-black px-2 py-0.5 hover:bg-[#06D6A0]">Reset</button>
+                      <h4 className="text-[10px] font-black uppercase text-black/40"><Filter size={12} className="inline" /> Filters</h4>
+                      <button onClick={() => { setAtkHalf('ALL'); setAtkZone('ALL'); setAtkMinMin(0); setAtkMaxMin(absoluteMaxMinute); setSelectedShotId(null) }} className="text-[10px] font-black uppercase border-2 border-black px-2 py-0.5 hover:bg-[#fdc300]">Reset</button>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-bold uppercase">
                       <div>
-                        <label className="block mb-1 text-gray-500">Half</label>
+                        <label className="block mb-1 text-black/50">Half</label>
                         <div className="flex gap-1">
                           {['ALL', '1ST', '2ND'].map(h => (
-                            <button key={h} onClick={() => setAtkHalf(h)} className={`flex-1 border-2 border-black p-1.5 font-black text-[11px] ${atkHalf === h ? 'bg-black text-white' : 'bg-white hover:bg-[#FFD166]'}`}>{h}</button>
+                            <button key={h} onClick={() => setAtkHalf(h)} className={`flex-1 border-2 border-black p-1.5 font-black text-[11px] ${atkHalf === h ? 'bg-black text-white' : 'bg-white hover:bg-[#fdc300]'}`}>{h}</button>
                           ))}
                         </div>
                       </div>
                       <div>
-                        <label className="block mb-1 text-gray-500">Zone (by start)</label>
+                        <label className="block mb-1 text-black/50">Zone (by start)</label>
                         <div className="flex gap-1">
                           {[['ALL','All'],['DEF','Def 3rd'],['MID','Mid 3rd'],['ATT','Att 3rd']].map(([k,l]) => (
-                            <button key={k} onClick={() => setAtkZone(k)} className={`flex-1 border-2 border-black p-1.5 font-black text-[10px] ${atkZone === k ? 'bg-black text-white' : 'bg-white hover:bg-[#FFD166]'}`}>{l}</button>
+                            <button key={k} onClick={() => setAtkZone(k)} className={`flex-1 border-2 border-black p-1.5 font-black text-[10px] ${atkZone === k ? 'bg-black text-white' : 'bg-white hover:bg-[#fdc300]'}`}>{l}</button>
                           ))}
                         </div>
                       </div>
                       <div>
-                        <label className="block mb-1 text-gray-500">Time Range (min)</label>
+                        <label className="block mb-1 text-black/50">Time Range (min)</label>
                         <div className="flex items-center gap-2">
                           <input type="number" className="w-1/2 border-2 border-black p-1.5 text-xs font-black" value={atkMinMin} min={0} max={absoluteMaxMinute} onChange={e => setAtkMinMin(parseInt(e.target.value) || 0)} />
                           <span className="text-xs font-black">TO</span>
@@ -2218,21 +2218,21 @@ export default function MatchReportPage() {
                     <ShotMapPitch shots={atkFilteredEvents.filter(e => e.action === 'Shoot' && e.team_id === match.home_team_id)} teamName={match.home_team?.team_name} isHome={true} teamId={match.home_team_id} lineups={lineups} isFutsal={isFutsal} selectedShotId={selectedShotId} onSelectShot={setSelectedShotId} />
                     <ShotMapPitch shots={atkFilteredEvents.filter(e => e.action === 'Shoot' && e.team_id === match.away_team_id)} teamName={match.away_team?.team_name} isHome={false} teamId={match.away_team_id} lineups={lineups} isFutsal={isFutsal} selectedShotId={selectedShotId} onSelectShot={setSelectedShotId} />
                   </div>
-                  <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1 text-[10px] font-black uppercase text-gray-500 items-center">
-                    <span className="text-gray-400">Bubble (start):</span>
-                    <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-[#0077B6]"></div> Goal</div>
-                    <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full border-2 border-[#D90429] opacity-60"></div> No Goal</div>
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1 text-[10px] font-black uppercase text-black/50 items-center">
+                    <span className="text-black/40">Bubble (start):</span>
+                    <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-[#006032]"></div> Goal</div>
+                    <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full border-2 border-black opacity-60"></div> No Goal</div>
                     {selectedShotId ? (
                       <>
-                        <span className="text-gray-300">·</span>
-                        <span className="text-gray-400">End point:</span>
-                        <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#16a34a' }}></div> Goal</div>
-                        <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#f97316' }}></div> Save</div>
-                        <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-white border-2" style={{ borderColor: '#ef4444' }}></div> Off-Target</div>
-                        <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-white border-2" style={{ borderColor: '#eab308' }}></div> Block</div>
+                        <span className="text-black/30">·</span>
+                        <span className="text-black/40">End point:</span>
+                        <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#006032' }}></div> Goal</div>
+                        <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#fdc300' }}></div> Save</div>
+                        <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-white border-2" style={{ borderColor: '#000000' }}></div> Off-Target</div>
+                        <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded-full bg-white border-2" style={{ borderColor: '#000000', borderStyle: 'dashed' }}></div> Block</div>
                         <button
                           onClick={() => setSelectedShotId(null)}
-                          className="ml-2 border-2 border-black bg-white px-2 py-0.5 text-[9px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-[#FFD166]"
+                          className="ml-2 border-2 border-black bg-white px-2 py-0.5 text-[9px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-[#fdc300]"
                         >✕ Clear</button>
                       </>
                     ) : null}
@@ -2245,9 +2245,9 @@ export default function MatchReportPage() {
                     <ShotPlacementPitch shots={atkFilteredEvents.filter(e => e.action === 'Shoot' && e.team_id === match.home_team_id)} teamName={match.home_team?.team_name} isHome={true} teamId={match.home_team_id} lineups={lineups} isFutsal={isFutsal} />
                     <ShotPlacementPitch shots={atkFilteredEvents.filter(e => e.action === 'Shoot' && e.team_id === match.away_team_id)} teamName={match.away_team?.team_name} isHome={false} teamId={match.away_team_id} lineups={lineups} isFutsal={isFutsal} />
                   </div>
-                  <div className="flex gap-4 mt-3 text-[10px] font-black uppercase text-gray-500">
-                    <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-full bg-[#0077B6]"></div> Goal (Filled)</div>
-                    <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-full border-2 border-[#D90429] opacity-50"></div> No Goal</div>
+                  <div className="flex gap-4 mt-3 text-[10px] font-black uppercase text-black/50">
+                    <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-full bg-[#006032]"></div> Goal (Filled)</div>
+                    <div className="flex items-center gap-2"><div className="w-4 h-4 rounded-full border-2 border-black opacity-50"></div> No Goal</div>
                     <div className="ml-auto italic">* Bubble size = xGOT (off-target shots have xGOT 0 → smallest)</div>
                   </div>
                 </section>
@@ -2260,7 +2260,7 @@ export default function MatchReportPage() {
                       { key: 'attack_pressure', title: 'Performance Under Pressure' }
                     ].map(section => (
                       <div key={section.key} className="mb-6 last:mb-0">
-                        <h4 className="text-sm font-black uppercase text-gray-400 mb-2 flex items-center gap-2"><Layers size={14} /> {section.title}</h4>
+                        <h4 className="text-sm font-black uppercase text-black/40 mb-2 flex items-center gap-2"><Layers size={14} /> {section.title}</h4>
                         {renderStatRows(section.key, attackStatsFiltered?.home, attackStatsFiltered?.away, {}, match.home_team_id, match.away_team_id)}
                       </div>
                     ))}
@@ -2272,7 +2272,7 @@ export default function MatchReportPage() {
                   <div className="flex items-end justify-between gap-4 border-b-4 border-black mb-6 pb-1 flex-wrap">
                     <h3 className="text-xl font-black uppercase">Goal Build-up</h3>
                     <div className="flex items-center gap-2 text-[10px] font-black uppercase">
-                      <span className="text-gray-500">Actions before goal:</span>
+                      <span className="text-black/50">Actions before goal:</span>
                       <input
                         type="number"
                         min={1}
@@ -2286,14 +2286,14 @@ export default function MatchReportPage() {
                           <button
                             key={n}
                             onClick={() => setBuildupCount(n)}
-                            className={`border border-black px-1.5 py-0.5 text-[10px] ${buildupCount === n ? 'bg-black text-white' : 'bg-white hover:bg-[#FFD166]'}`}
+                            className={`border border-black px-1.5 py-0.5 text-[10px] ${buildupCount === n ? 'bg-black text-white' : 'bg-white hover:bg-[#fdc300]'}`}
                           >{n}</button>
                         ))}
                       </div>
                     </div>
                   </div>
                   {goalBuildups.length === 0 ? (
-                    <div className="border-4 border-dashed border-gray-200 p-8 text-center text-[11px] font-black uppercase text-gray-400">
+                    <div className="border-4 border-dashed border-black/20 p-8 text-center text-[11px] font-black uppercase text-black/40">
                       No goals in this match
                     </div>
                   ) : (
@@ -2321,26 +2321,30 @@ export default function MatchReportPage() {
                               isHome={g.isHome}
                               homeTeamId={match.home_team_id}
                             />
-                            <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[9px] font-black uppercase text-gray-500 border-t border-gray-200 pt-2">
-                              <span className="text-gray-400">Legend:</span>
-                              {['Pass', 'Carry', 'Dribble', 'Shoot', 'Cross', 'Pass Intercept'].map(act => (
-                                <span key={act} className="flex items-center gap-1">
-                                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor:
-                                    act === 'Pass' ? '#3b82f6' :
-                                    act === 'Carry' ? '#06b6d4' :
-                                    act === 'Dribble' ? '#0ea5e9' :
-                                    act === 'Shoot' ? '#ef4444' :
-                                    act === 'Cross' ? '#f59e0b' : '#84cc16'
-                                  }} />
-                                  {act}
-                                </span>
-                              ))}
-                              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-[#FFD166] border border-black" /> Goal</span>
-                              <span className="text-gray-300">·</span>
-                              <span className="text-gray-400">Outer ring:</span>
+                            <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[9px] font-black uppercase text-black/50 border-t border-black/20 pt-2">
+                              <span className="text-black/40">Legend:</span>
+                              {['Pass', 'Carry', 'Dribble', 'Shoot', 'Cross', 'Pass Intercept'].map(act => {
+                                const markerStyle = {
+                                  Pass: { backgroundColor: '#000000' },
+                                  Carry: { backgroundColor: '#ffffff', border: '2px solid #000000' },
+                                  Dribble: { backgroundColor: '#ffffff', border: '2px dashed #000000' },
+                                  Shoot: { backgroundColor: '#fdc300' },
+                                  Cross: { backgroundColor: '#ffffff', border: '2px solid #fdc300' },
+                                  'Pass Intercept': { backgroundColor: '#000000' },
+                                }[act]
+                                return (
+                                  <span key={act} className="flex items-center gap-1">
+                                    <span className={`w-2.5 h-2.5 ${act === 'Pass Intercept' ? '' : 'rounded-full'}`} style={markerStyle} />
+                                    {act}
+                                  </span>
+                                )
+                              })}
+                              <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-[#fdc300] border border-black" /> Goal</span>
+                              <span className="text-black/30">·</span>
+                              <span className="text-black/40">Outer ring:</span>
                               <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full border-2" style={{ borderColor: teamHex(match.home_team_id) }} /> {match.home_team?.team_name}</span>
                               <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full border-2" style={{ borderColor: teamHex(match.away_team_id) }} /> {match.away_team?.team_name}</span>
-                              <span className="ml-auto italic text-gray-400">Numbers = chronological · hover for details</span>
+                              <span className="ml-auto italic text-black/40">Numbers = chronological · hover for details</span>
                             </div>
                           </BrutalistCard>
                         )
@@ -2358,28 +2362,28 @@ export default function MatchReportPage() {
                 <section>
                   <BrutalistCard>
                     <div className="flex items-center justify-between mb-4">
-                      <h4 className="text-[10px] font-black uppercase text-gray-400"><Filter size={12} className="inline" /> Filters</h4>
-                      <button onClick={() => { setDefHalf('ALL'); setDefZone('ALL'); setDefMinMin(0); setDefMaxMin(absoluteMaxMinute) }} className="text-[10px] font-black uppercase border-2 border-black px-2 py-0.5 hover:bg-[#06D6A0]">Reset</button>
+                      <h4 className="text-[10px] font-black uppercase text-black/40"><Filter size={12} className="inline" /> Filters</h4>
+                      <button onClick={() => { setDefHalf('ALL'); setDefZone('ALL'); setDefMinMin(0); setDefMaxMin(absoluteMaxMinute) }} className="text-[10px] font-black uppercase border-2 border-black px-2 py-0.5 hover:bg-[#fdc300]">Reset</button>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-bold uppercase">
                       <div>
-                        <label className="block mb-1 text-gray-500">Half</label>
+                        <label className="block mb-1 text-black/50">Half</label>
                         <div className="flex gap-1">
                           {['ALL', '1ST', '2ND'].map(h => (
-                            <button key={h} onClick={() => setDefHalf(h)} className={`flex-1 border-2 border-black p-1.5 font-black text-[11px] ${defHalf === h ? 'bg-black text-white' : 'bg-white hover:bg-[#FFD166]'}`}>{h}</button>
+                            <button key={h} onClick={() => setDefHalf(h)} className={`flex-1 border-2 border-black p-1.5 font-black text-[11px] ${defHalf === h ? 'bg-black text-white' : 'bg-white hover:bg-[#fdc300]'}`}>{h}</button>
                           ))}
                         </div>
                       </div>
                       <div>
-                        <label className="block mb-1 text-gray-500">Zone (by start)</label>
+                        <label className="block mb-1 text-black/50">Zone (by start)</label>
                         <div className="flex gap-1">
                           {[['ALL','All'],['DEF','Def 3rd'],['MID','Mid 3rd'],['ATT','Att 3rd']].map(([k,l]) => (
-                            <button key={k} onClick={() => setDefZone(k)} className={`flex-1 border-2 border-black p-1.5 font-black text-[10px] ${defZone === k ? 'bg-black text-white' : 'bg-white hover:bg-[#FFD166]'}`}>{l}</button>
+                            <button key={k} onClick={() => setDefZone(k)} className={`flex-1 border-2 border-black p-1.5 font-black text-[10px] ${defZone === k ? 'bg-black text-white' : 'bg-white hover:bg-[#fdc300]'}`}>{l}</button>
                           ))}
                         </div>
                       </div>
                       <div>
-                        <label className="block mb-1 text-gray-500">Time Range (min)</label>
+                        <label className="block mb-1 text-black/50">Time Range (min)</label>
                         <div className="flex items-center gap-2">
                           <input type="number" className="w-1/2 border-2 border-black p-1.5 text-xs font-black" value={defMinMin} min={0} max={absoluteMaxMinute} onChange={e => setDefMinMin(parseInt(e.target.value) || 0)} />
                           <span className="text-xs font-black">TO</span>
@@ -2396,9 +2400,9 @@ export default function MatchReportPage() {
                   <div className="space-y-3 mb-6">
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="text-[10px] font-black uppercase text-gray-500">Filter Action {defActionFilter.size > 0 && <span className="text-black">({defActionFilter.size} selected)</span>}</label>
+                        <label className="text-[10px] font-black uppercase text-black/50">Filter Action {defActionFilter.size > 0 && <span className="text-black">({defActionFilter.size} selected)</span>}</label>
                         {defActionFilter.size > 0 && (
-                          <button onClick={() => setDefActionFilter(new Set())} className="text-[9px] font-black uppercase border border-black px-1.5 py-0.5 hover:bg-[#FFD166]">Clear</button>
+                          <button onClick={() => setDefActionFilter(new Set())} className="text-[9px] font-black uppercase border border-black px-1.5 py-0.5 hover:bg-[#fdc300]">Clear</button>
                         )}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
@@ -2408,18 +2412,18 @@ export default function MatchReportPage() {
                             <button
                               key={a}
                               onClick={() => setDefActionFilter(prev => { const n = new Set(prev); n.has(a) ? n.delete(a) : n.add(a); return n })}
-                              className={`text-[10px] font-black uppercase border-2 border-black px-2 py-1 transition-all ${active ? 'bg-black text-white' : 'bg-white text-black hover:bg-[#FFD166]'}`}
+                              className={`text-[10px] font-black uppercase border-2 border-black px-2 py-1 transition-all ${active ? 'bg-black text-white' : 'bg-white text-black hover:bg-[#fdc300]'}`}
                             >{a}</button>
                           )
                         })}
                       </div>
-                      {defActionFilter.size === 0 && <p className="text-[9px] font-bold uppercase text-gray-400 mt-1 italic">None selected → all defensive actions shown</p>}
+                      {defActionFilter.size === 0 && <p className="text-[9px] font-bold uppercase text-black/40 mt-1 italic">None selected → all defensive actions shown</p>}
                     </div>
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="text-[10px] font-black uppercase text-gray-500">Filter Outcome {defOutcomeFilter.size > 0 && <span className="text-black">({defOutcomeFilter.size} selected)</span>}</label>
+                        <label className="text-[10px] font-black uppercase text-black/50">Filter Outcome {defOutcomeFilter.size > 0 && <span className="text-black">({defOutcomeFilter.size} selected)</span>}</label>
                         {defOutcomeFilter.size > 0 && (
-                          <button onClick={() => setDefOutcomeFilter(new Set())} className="text-[9px] font-black uppercase border border-black px-1.5 py-0.5 hover:bg-[#FFD166]">Clear</button>
+                          <button onClick={() => setDefOutcomeFilter(new Set())} className="text-[9px] font-black uppercase border border-black px-1.5 py-0.5 hover:bg-[#fdc300]">Clear</button>
                         )}
                       </div>
                       <div className="flex flex-wrap gap-1.5">
@@ -2429,12 +2433,12 @@ export default function MatchReportPage() {
                             <button
                               key={o}
                               onClick={() => setDefOutcomeFilter(prev => { const n = new Set(prev); n.has(o) ? n.delete(o) : n.add(o); return n })}
-                              className={`text-[10px] font-black uppercase border-2 border-black px-2 py-1 transition-all ${active ? 'bg-black text-white' : 'bg-white text-black hover:bg-[#FFD166]'}`}
+                              className={`text-[10px] font-black uppercase border-2 border-black px-2 py-1 transition-all ${active ? 'bg-black text-white' : 'bg-white text-black hover:bg-[#fdc300]'}`}
                             >{o}</button>
                           )
                         })}
                       </div>
-                      {defOutcomeFilter.size === 0 && <p className="text-[9px] font-bold uppercase text-gray-400 mt-1 italic">None selected → all outcomes shown</p>}
+                      {defOutcomeFilter.size === 0 && <p className="text-[9px] font-bold uppercase text-black/40 mt-1 italic">None selected → all outcomes shown</p>}
                     </div>
                   </div>
                   <div className="flex flex-wrap gap-8">
@@ -2467,7 +2471,7 @@ export default function MatchReportPage() {
                       { key: 'defense_pressing',         title: 'Pressing Intensity (PPDA)' }
                     ].map(section => (
                       <div key={section.key} className="mb-6 last:mb-0">
-                        <h4 className="text-sm font-black uppercase text-gray-400 mb-2 flex items-center gap-2"><Shield size={14} /> {section.title}</h4>
+                        <h4 className="text-sm font-black uppercase text-black/40 mb-2 flex items-center gap-2"><Shield size={14} /> {section.title}</h4>
                         {renderStatRows(section.key, defenseStatsFiltered?.home, defenseStatsFiltered?.away, {
                           defense_total_regained: () => setDefenseModal({
                             title: 'Total Regained Possession',
@@ -2502,7 +2506,7 @@ export default function MatchReportPage() {
                 <section>
                   <h3 className="text-xl font-black uppercase border-b-4 border-black inline-block pb-1 mb-6">Defensive Match-ups</h3>
                   <div className="mb-4">
-                    <label className="block mb-1 text-[10px] font-black uppercase text-gray-500">Filter Action</label>
+                    <label className="block mb-1 text-[10px] font-black uppercase text-black/50">Filter Action</label>
                     <div className="flex flex-wrap gap-1.5">
                       {[
                         ['ALL', 'All Defensive'],
@@ -2518,7 +2522,7 @@ export default function MatchReportPage() {
                         <button
                           key={key}
                           onClick={() => setDefMatrixAction(key)}
-                          className={`text-[10px] font-black uppercase border-2 border-black px-2 py-1 transition-all ${defMatrixAction === key ? 'bg-black text-white' : 'bg-white text-black hover:bg-[#FFD166]'}`}
+                          className={`text-[10px] font-black uppercase border-2 border-black px-2 py-1 transition-all ${defMatrixAction === key ? 'bg-black text-white' : 'bg-white text-black hover:bg-[#fdc300]'}`}
                         >{label}</button>
                       ))}
                     </div>
@@ -2549,7 +2553,7 @@ export default function MatchReportPage() {
                       attackerTeamName={match.home_team?.team_name}
                     />
                   </div>
-                  <p className="text-[9px] font-bold uppercase text-gray-400 mt-3 italic">Cells coloured by frequency · hover for full names · pairs with no events are blank</p>
+                  <p className="text-[9px] font-bold uppercase text-black/40 mt-3 italic">Cells coloured by frequency · hover for full names · pairs with no events are blank</p>
                 </section>
                 </GatedSection>
 
@@ -2568,9 +2572,9 @@ export default function MatchReportPage() {
                       >
                         <div className="flex items-start justify-between border-b-2 border-black pb-3 mb-4">
                           <div>
-                            <p className="text-[10px] font-black uppercase text-gray-400 tracking-widest">Defense Map</p>
+                            <p className="text-[10px] font-black uppercase text-black/40 tracking-widest">Defense Map</p>
                             <h3 className="text-2xl font-black uppercase tracking-tighter">{defenseModal.title}</h3>
-                            <p className="text-[10px] font-bold uppercase text-gray-500 mt-1">
+                            <p className="text-[10px] font-bold uppercase text-black/50 mt-1">
                               <span style={{ color: teamHex(match.home_team_id) }}>{match.home_team?.team_name}: {filteredHome.length}</span>
                               {' · '}
                               <span style={{ color: teamHex(match.away_team_id) }}>{match.away_team?.team_name}: {filteredAway.length}</span>
@@ -2578,7 +2582,7 @@ export default function MatchReportPage() {
                           </div>
                           <button
                             onClick={() => setDefenseModal(null)}
-                            className="border-2 border-black px-3 py-1 font-black text-sm bg-white hover:bg-[#FFD166] shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all"
+                            className="border-2 border-black px-3 py-1 font-black text-sm bg-white hover:bg-[#fdc300] shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all"
                           >✕ CLOSE</button>
                         </div>
                         <GatedSection authed={authed} title={t('heatmaps')} lang={lang}>
@@ -2598,7 +2602,7 @@ export default function MatchReportPage() {
                             isFutsal={isFutsal}
                           />
                         </div>
-                        <p className="text-[9px] font-bold uppercase text-gray-400 mt-3">Heat density shows where each team's ball-winning events occurred on the pitch.</p>
+                        <p className="text-[9px] font-bold uppercase text-black/40 mt-3">Heat density shows where each team's ball-winning events occurred on the pitch.</p>
                         </GatedSection>
                       </div>
                     </div>
@@ -2615,7 +2619,7 @@ export default function MatchReportPage() {
                 <section>
                   <button
                     onClick={() => setCacPointsOpen(o => !o)}
-                    className="flex items-center gap-3 text-xl font-black uppercase border-b-4 border-black pb-1 mb-4 hover:text-gray-600 transition-colors w-full text-left"
+                    className="flex items-center gap-3 text-xl font-black uppercase border-b-4 border-black pb-1 mb-4 hover:text-black/60 transition-colors w-full text-left"
                   >
                     <span>CAC Points System</span>
                     <span className="text-sm">{cacPointsOpen ? '▲' : '▼'}</span>
@@ -2624,26 +2628,26 @@ export default function MatchReportPage() {
                     <table className="border-4 border-black text-[11px] font-black uppercase w-full">
                       <thead>
                         <tr className="bg-black text-white">
-                          <th className="px-3 py-2 text-left border-r-2 border-gray-600">Action</th>
-                          <th className="px-3 py-2 text-center border-r-2 border-gray-600">Points</th>
-                          <th className="px-3 py-2 text-left text-gray-300 font-bold normal-case">Condition</th>
+                          <th className="px-3 py-2 text-left border-r-2 border-black/60">Action</th>
+                          <th className="px-3 py-2 text-center border-r-2 border-black/60">Points</th>
+                          <th className="px-3 py-2 text-left text-black/30 font-bold normal-case">Condition</th>
                         </tr>
                       </thead>
                       <tbody>
                         {[
-                          { section: 'ATTACKING', bg: 'bg-[#0077B6] text-white' },
+                          { section: 'ATTACKING', bg: 'bg-black text-white' },
                           { action: 'Goal',                    pts: '+10', note: 'Shoot → Goal' },
                           { action: 'Penalty Won',             pts: '+3',  note: 'Foul Won → Penalty' },
                           { action: 'Shot on Target (In Box)', pts: '+2',  note: 'Shoot → Save inside penalty box' },
                           { action: 'Shot on Target (Out)',    pts: '+1',  note: 'Shoot → Save outside penalty box' },
                           { action: 'Big Chance Missed',       pts: '−2',  note: 'Shoot off-target/blocked with xG ≥ 0.30', neg: true },
-                          { section: 'PASSING', bg: 'bg-[#06D6A0] text-black' },
+                          { section: 'PASSING', bg: 'bg-[#006032] text-white' },
                           { action: 'Assist',                  pts: '+6',  note: 'Pass → Assist' },
                           { action: 'Key Pass',                pts: '+3',  note: 'Pass → Key Pass' },
                           { action: 'Pass into Box',           pts: '+2',  note: 'Successful pass ending inside attacking penalty box' },
                           { action: 'Progressive Pass',        pts: '+1',  note: 'Successful forward pass ≥ threshold in/to attacking third' },
                           { action: 'Accurate Cross',          pts: '+1',  note: 'Successful pass from wide position into attacking box' },
-                          { section: 'DEFENDING', bg: 'bg-[#8338EC] text-white' },
+                          { section: 'DEFENDING', bg: 'bg-white text-black border-y-4 border-black' },
                           { action: 'Block (Def Box)',         pts: '+3',  note: 'Successful block inside defensive penalty box' },
                           { action: 'Block (Def 3rd)',         pts: '+2',  note: 'Successful block in defensive third (outside box)' },
                           { action: 'Ball Recovery',           pts: '+2',  note: 'Possession won via any recovery/tackle/intercept' },
@@ -2651,11 +2655,11 @@ export default function MatchReportPage() {
                           { action: 'Interception',            pts: '+2',  note: 'Pass Intercept → Successful' },
                           { action: 'Clearance',               pts: '+1',  note: 'Clearance action' },
                           { action: 'Aerial Duel Won',         pts: '+1',  note: 'Aerial Duel → Successful' },
-                          { section: 'POSSESSION', bg: 'bg-[#FFD166] text-black' },
+                          { section: 'POSSESSION', bg: 'bg-[#fdc300] text-black' },
                           { action: 'Successful Dribble',      pts: '+1',  note: 'Dribble → Successful' },
                           { action: 'Foul Drawn',              pts: '+1',  note: 'Foul Won (non-penalty)' },
                           { action: 'Dispossessed',            pts: '−1',  note: 'Outcome → Dispossessed', neg: true },
-                          { section: 'DISCIPLINE', bg: 'bg-[#D90429] text-white' },
+                          { section: 'DISCIPLINE', bg: 'bg-black text-[#fdc300]' },
                           { action: 'Foul Committed',          pts: '−1',  note: 'Outcome → Foul (non-penalty)', neg: true },
                           { action: 'Yellow Card',             pts: '−2',  note: 'Type → Yellow Card', neg: true },
                           { action: 'Penalty Conceded',        pts: '−4',  note: 'Outcome → Foul (Penalty)', neg: true },
@@ -2666,16 +2670,16 @@ export default function MatchReportPage() {
                             <td colSpan={3} className="px-3 py-1.5 text-[10px] font-black uppercase tracking-widest">{row.section}</td>
                           </tr>
                         ) : (
-                          <tr key={i} className={`border-b border-black/10 ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}>
+                          <tr key={i} className={`border-b border-black/10 ${i % 2 === 0 ? 'bg-white' : 'bg-black/5'}`}>
                             <td className="px-3 py-1.5 border-r-2 border-black">{row.action}</td>
-                            <td className={`px-3 py-1.5 border-r-2 border-black text-center font-black ${row.neg ? 'bg-[#D90429] text-white' : 'bg-[#FFD166]'}`}>{row.pts}</td>
-                            <td className="px-3 py-1.5 text-gray-500 normal-case font-bold">{row.note}</td>
+                            <td className={`px-3 py-1.5 border-r-2 border-black text-center font-black ${row.neg ? 'bg-black text-white' : 'bg-[#fdc300]'}`}>{row.pts}</td>
+                            <td className="px-3 py-1.5 text-black/50 normal-case font-bold">{row.note}</td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
                   </div>
-                  <p className="text-[9px] font-bold uppercase text-gray-400 mt-2">GK excluded from all rankings</p>
+                  <p className="text-[9px] font-bold uppercase text-black/40 mt-2">GK excluded from all rankings</p>
                   </>}
                 </section>
 
@@ -2683,13 +2687,13 @@ export default function MatchReportPage() {
                 <section>
                   <div className="border-b-4 border-black pb-2 mb-6 flex items-end gap-4">
                     <h2 className="text-3xl font-black uppercase tracking-tighter flex items-center gap-3"><Users size={32} /> CAC Player Points</h2>
-                    <span className="text-[10px] font-black uppercase text-gray-400 mb-1">GK excluded · sorted by total</span>
+                    <span className="text-[10px] font-black uppercase text-black/40 mb-1">GK excluded · sorted by total</span>
                   </div>
                   <BrutalistCard>
                     <div className="overflow-x-auto">
                       <table className="w-full text-xs font-bold uppercase">
                         <thead>
-                          <tr className="border-b-4 border-black text-left text-[10px] text-gray-500">
+                          <tr className="border-b-4 border-black text-left text-[10px] text-black/50">
                             <th className="py-2 pr-3 w-8">#</th>
                             <th className="py-2 pr-3 w-8">No.</th>
                             <th className="py-2 pr-4">Player</th>
@@ -2700,7 +2704,7 @@ export default function MatchReportPage() {
                         <tbody>
                           {cacPlayerPoints.map((p, i) => {
                             const isExpanded = cacExpandedId === p.playerId
-                            const rowBg = i === 0 ? 'bg-[#FFD166]' : i < 3 ? 'bg-[#fff9e6]' : 'hover:bg-gray-50'
+                            const rowBg = i === 0 ? 'bg-[#fdc300]' : i < 3 ? 'bg-white border-l-4 border-[#fdc300]' : 'hover:bg-black/5'
                             const breakdown = Object.entries(p.cats || {})
                               .filter(([, cnt]) => cnt !== 0)
                               .map(([cat, cnt]) => ({
@@ -2713,19 +2717,19 @@ export default function MatchReportPage() {
                               .sort((a, b) => Math.abs(b.total) - Math.abs(a.total))
                             return (
                               <>
-                                <tr key={p.playerId} className={`border-b border-gray-200 ${rowBg}`}>
-                                  <td className="py-2 pr-3 font-black text-gray-400">{i + 1}</td>
+                                <tr key={p.playerId} className={`border-b border-black/20 ${rowBg}`}>
+                                  <td className="py-2 pr-3 font-black text-black/40">{i + 1}</td>
                                   <td className="py-2 pr-3">
                                     <span className={`px-1.5 py-0.5 border text-[10px] font-black ${teamBorderClass(p.teamId)} ${teamTextClass(p.teamId)}`}>
                                       #{p.jersey}
                                     </span>
                                   </td>
                                   <td className="py-2 pr-4 font-black">{p.name}</td>
-                                  <td className="py-2 pr-3 text-gray-500 text-[10px]">{p.teamName}</td>
+                                  <td className="py-2 pr-3 text-black/50 text-[10px]">{p.teamName}</td>
                                   <td className="py-2 text-right">
                                     <button
                                       onClick={() => setCacExpandedId(isExpanded ? null : p.playerId)}
-                                      className={`font-black text-base px-2 py-0.5 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all ${isExpanded ? 'bg-black text-white' : 'bg-white hover:bg-[#FFD166]'}`}
+                                      className={`font-black text-base px-2 py-0.5 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all ${isExpanded ? 'bg-black text-white' : 'bg-white hover:bg-[#fdc300]'}`}
                                     >
                                       {p.total} {isExpanded ? '▲' : '▼'}
                                     </button>
@@ -2737,15 +2741,15 @@ export default function MatchReportPage() {
                                       <div className="flex flex-wrap gap-3">
                                         {breakdown.map((b, bi) => (
                                           <div key={bi} className="flex items-center gap-1.5 bg-white/10 border border-white/30 px-2 py-1 text-[10px] font-black uppercase">
-                                            <span className="text-gray-300">{b.label}</span>
-                                            <span className={b.neg ? 'text-[#ff6b6b]' : 'text-[#FFD166]'}>
+                                            <span className="text-black/30">{b.label}</span>
+                                            <span className={b.neg ? 'text-white' : 'text-[#fdc300]'}>
                                               {b.count} × {b.pts > 0 ? '+' : ''}{b.pts} = {b.total > 0 ? '+' : ''}{b.total}
                                             </span>
                                           </div>
                                         ))}
                                         <div className="flex items-center gap-1.5 border-l border-white/30 pl-3 ml-auto text-[10px] font-black uppercase">
-                                          <span className="text-gray-300">Total</span>
-                                          <span className="text-[#FFD166] text-sm">{p.total} pts</span>
+                                          <span className="text-black/30">Total</span>
+                                          <span className="text-[#fdc300] text-sm">{p.total} pts</span>
                                         </div>
                                       </div>
                                     </td>
@@ -2758,11 +2762,11 @@ export default function MatchReportPage() {
                       </table>
                     </div>
                     {/* point key */}
-                    <div className="mt-4 pt-3 border-t-2 border-black flex flex-wrap gap-x-4 gap-y-1 text-[9px] font-bold uppercase text-gray-500">
-                      <span className="text-[#0077B6]">Goal +10</span><span className="text-[#0077B6]">Pen Won +3</span><span className="text-[#0077B6]">SoT Box +2 / Out +1</span><span className="text-[#D90429]">Big Chance Missed −2</span>
-                      <span className="text-[#06D6A0]">Assist +6</span><span className="text-[#06D6A0]">Key Pass +3</span><span className="text-[#06D6A0]">Pass in Box +2</span><span className="text-[#06D6A0]">Prog Pass +1</span>
-                      <span className="text-[#8338EC]">Block Def Box +3</span><span className="text-[#8338EC]">Recovery/Tackle/Intercept +2</span><span className="text-[#8338EC]">Clearance +1</span>
-                      <span>Dribble +1</span><span>Foul Drawn +1</span><span className="text-[#D90429]">Yellow −2 · Red −6 · Pen Conceded −4 · OG −5</span>
+                    <div className="mt-4 pt-3 border-t-2 border-black flex flex-wrap gap-x-4 gap-y-1 text-[9px] font-bold uppercase text-black/50">
+                      <span className="text-[#006032]">Goal +10</span><span className="text-[#006032]">Pen Won +3</span><span className="text-[#006032]">SoT Box +2 / Out +1</span><span className="text-black font-black">Big Chance Missed −2</span>
+                      <span className="text-[#006032]">Assist +6</span><span className="text-[#006032]">Key Pass +3</span><span className="text-[#006032]">Pass in Box +2</span><span className="text-[#006032]">Prog Pass +1</span>
+                      <span className="text-[#006032]">Block Def Box +3</span><span className="text-[#006032]">Recovery/Tackle/Intercept +2</span><span className="text-[#006032]">Clearance +1</span>
+                      <span>Dribble +1</span><span>Foul Drawn +1</span><span className="text-black font-black">Yellow −2 · Red −6 · Pen Conceded −4 · OG −5</span>
                     </div>
                   </BrutalistCard>
                 </section>
@@ -2781,8 +2785,8 @@ export default function MatchReportPage() {
                     <h2 className="text-3xl font-black uppercase tracking-tighter flex items-center gap-3"><Users size={32} /> Player Comparison</h2>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                    <BrutalistCard color="bg-[#f8fafc]">
-                      <h4 className="text-[10px] font-black uppercase text-gray-400 mb-2">PLAYER 1</h4>
+                    <BrutalistCard color="bg-[#ffffff]">
+                      <h4 className="text-[10px] font-black uppercase text-black/40 mb-2">PLAYER 1</h4>
                       <select className="w-full border-2 border-black p-2 font-black text-xs uppercase mb-2" value={p1TeamId || ''} onChange={e => setP1TeamId(e.target.value)}>
                         <option value={match.home_team_id}>{match.home_team?.team_name}</option>
                         <option value={match.away_team_id}>{match.away_team?.team_name}</option>
@@ -2791,8 +2795,8 @@ export default function MatchReportPage() {
                         {p1Options.map(p => <option key={p.player_id} value={p.player_id}>#{p.jersey_no} {p.players?.player_name}</option>)}
                       </select>
                     </BrutalistCard>
-                    <BrutalistCard color="bg-[#f8fafc]">
-                      <h4 className="text-[10px] font-black uppercase text-gray-400 mb-2">PLAYER 2</h4>
+                    <BrutalistCard color="bg-[#ffffff]">
+                      <h4 className="text-[10px] font-black uppercase text-black/40 mb-2">PLAYER 2</h4>
                       <select className="w-full border-2 border-black p-2 font-black text-xs uppercase mb-2" value={p2TeamId || ''} onChange={e => setP2TeamId(e.target.value)}>
                         <option value={match.home_team_id}>{match.home_team?.team_name}</option>
                         <option value={match.away_team_id}>{match.away_team?.team_name}</option>
@@ -2811,7 +2815,7 @@ export default function MatchReportPage() {
                       {/* ── PITCH COMPARISON — gated: heatmap ── */}
                       <GatedSection authed={authed} title={t('heatmaps')} lang={lang}>
                       <BrutalistCard>
-                        <h4 className="text-sm font-black uppercase text-gray-400 mb-4">Pitch Heatmap</h4>
+                        <h4 className="text-sm font-black uppercase text-black/40 mb-4">Pitch Heatmap</h4>
                         {/* Shared filters */}
                         <div className="flex flex-wrap gap-2 mb-4">
                           <select
@@ -2846,7 +2850,7 @@ export default function MatchReportPage() {
                           </select>
                           <button
                             onClick={() => { setCmpAction('ALL'); setCmpOutcome('ALL'); setCmpType('ALL') }}
-                            className="border-2 border-black px-3 py-1.5 font-black text-[10px] uppercase bg-white hover:bg-[#FFD166] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all"
+                            className="border-2 border-black px-3 py-1.5 font-black text-[10px] uppercase bg-white hover:bg-[#fdc300] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] transition-all"
                           >Reset</button>
                         </div>
                         {/* Side by side pitches */}
@@ -2882,7 +2886,7 @@ export default function MatchReportPage() {
                       </GatedSection>
 
                       <BrutalistCard>
-                        <h4 className="text-sm font-black uppercase text-gray-400 mb-4">Head-to-Head</h4>
+                        <h4 className="text-sm font-black uppercase text-black/40 mb-4">Head-to-Head</h4>
                         <CompareRow label="Total Passes" homeVal={p1Data.stats.passes} awayVal={p2Data.stats.passes} leftTeamId={p1Data.info.team_id} rightTeamId={p2Data.info.team_id} />
                         <CompareRow label="Pass Accuracy" homeVal={`${p1Data.stats.passAcc}%`} awayVal={`${p2Data.stats.passAcc}%`} highlight leftTeamId={p1Data.info.team_id} rightTeamId={p2Data.info.team_id} />
                         <CompareRow label="Total Shots" homeVal={p1Data.stats.shots} awayVal={p2Data.stats.shots} leftTeamId={p1Data.info.team_id} rightTeamId={p2Data.info.team_id} />
@@ -2927,18 +2931,18 @@ export default function MatchReportPage() {
                           </div>
                         )
                       ) : (
-                        <div className="border-4 border-dashed border-gray-300 bg-gray-50 aspect-video w-full flex items-center justify-center">
-                          <p className="text-gray-400 font-black uppercase text-sm">No video available for this match</p>
+                        <div className="border-4 border-dashed border-black/30 bg-black/5 aspect-video w-full flex items-center justify-center">
+                          <p className="text-black/40 font-black uppercase text-sm">No video available for this match</p>
                         </div>
                       )}
                     </BrutalistCard>
                     <div className="flex flex-wrap gap-2 mt-4">
                       {hotFilters.map((hf, i) => (
-                        <button key={i} onClick={() => { hf.apply(); setHlBrushBounds(null) }} className="text-[10px] font-black uppercase border-2 border-black px-2 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-[#FFD166] transition-all bg-white">
+                        <button key={i} onClick={() => { hf.apply(); setHlBrushBounds(null) }} className="text-[10px] font-black uppercase border-2 border-black px-2 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-[#fdc300] transition-all bg-white">
                           {hf.label}
                         </button>
                       ))}
-                      <button onClick={() => { setHlAction('ALL'); setHlOutcome('ALL'); setHlType('ALL'); setHlTeam('ALL'); setHlPlayer('ALL'); setHlInsideBox(false); setHlBrushBounds(null) }} className="text-[10px] font-black uppercase border-2 border-black px-2 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-[#06D6A0] transition-all bg-white ml-auto">
+                      <button onClick={() => { setHlAction('ALL'); setHlOutcome('ALL'); setHlType('ALL'); setHlTeam('ALL'); setHlPlayer('ALL'); setHlInsideBox(false); setHlBrushBounds(null) }} className="text-[10px] font-black uppercase border-2 border-black px-2 py-1 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-[#fdc300] transition-all bg-white ml-auto">
                         Reset
                       </button>
                     </div>
@@ -2957,7 +2961,7 @@ export default function MatchReportPage() {
                   </div>
                   <div>
                     <BrutalistCard className="max-h-[90vh] flex flex-col">
-                      <h4 className="text-[10px] font-black uppercase text-gray-400 mb-3 flex items-center gap-1 border-b-2 border-black pb-2">
+                      <h4 className="text-[10px] font-black uppercase text-black/40 mb-3 flex items-center gap-1 border-b-2 border-black pb-2">
                         <Clock size={12} /> Event Timeline ({hlPitchFilteredEvents.length}
                         {hlBrushBounds ? ' in region' : ''})
                       </h4>
@@ -2990,11 +2994,11 @@ export default function MatchReportPage() {
                       </div>
                       <div className="flex-1 overflow-y-auto no-scrollbar">
                         {hlPitchFilteredEvents.length === 0 ? (
-                          <div className="text-center py-6 text-gray-400 font-bold text-xs uppercase">No events match filters</div>
+                          <div className="text-center py-6 text-black/40 font-bold text-xs uppercase">No events match filters</div>
                         ) : (
                           <table className="w-full text-[10px] font-bold uppercase">
                             <thead>
-                              <tr className="border-b-2 border-black text-left text-gray-500">
+                              <tr className="border-b-2 border-black text-left text-black/50">
                                 <th className="py-1 w-10">Time</th>
                                 <th className="py-1 w-4">T</th>
                                 <th className="py-1">Player</th>
@@ -3009,13 +3013,13 @@ export default function MatchReportPage() {
                                   <tr
                                     key={i}
                                     onClick={() => handleEventClick(e.match_time_seconds)}
-                                    className="border-b border-gray-200 hover:bg-[#FFD166] cursor-pointer transition-colors"
+                                    className="border-b border-black/20 hover:bg-[#fdc300] cursor-pointer transition-colors"
                                   >
                                     <td className="py-2 font-black text-black">{Math.floor((e.match_time_seconds || 0) / 60)}'</td>
                                     <td className="py-2"><div className={`w-3 h-3 rounded-full ${teamBgClass(e.team_id)}`}></div></td>
                                     <td className="py-2 truncate max-w-[80px]">{pLineup ? `#${pLineup.jersey_no} ${pLineup.players?.player_name}` : 'Unknown'}</td>
                                     <td className="py-2">{e.action}</td>
-                                    <td className="py-2 text-gray-600">{e.outcome}</td>
+                                    <td className="py-2 text-black/60">{e.outcome}</td>
                                   </tr>
                                 )
                               })}
@@ -3039,14 +3043,14 @@ export default function MatchReportPage() {
                     <h2 className="text-3xl font-black uppercase tracking-tighter flex items-center gap-3"><Edit3 size={32} /> Match Analysis</h2>
                     <div className="flex items-center gap-3">
                       {analysisSaved && analysisGeneratedAt && (
-                        <span className="text-[10px] font-bold text-gray-400 uppercase">
+                        <span className="text-[10px] font-bold text-black/40 uppercase">
                           Saved · {new Date(analysisGeneratedAt).toLocaleDateString()}
                         </span>
                       )}
                       <button
                         onClick={generateAnalysis}
                         disabled={analysisLoading}
-                        className="flex items-center gap-2 border-2 border-black px-4 py-2 font-black uppercase text-xs shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:bg-[#FFD166] transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-white"
+                        className="flex items-center gap-2 border-2 border-black px-4 py-2 font-black uppercase text-xs shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:bg-[#fdc300] transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-white"
                       >
                         {analysisLoading ? (
                           <><RefreshCw size={12} className="animate-spin" /> Generating...</>
@@ -3060,8 +3064,8 @@ export default function MatchReportPage() {
                   </div>
 
                   {analysisLoading && (
-                    <BrutalistCard color="bg-[#f8fafc]">
-                      <div className="flex items-center gap-3 py-8 justify-center text-gray-400 font-bold uppercase text-sm animate-pulse">
+                    <BrutalistCard color="bg-[#ffffff]">
+                      <div className="flex items-center gap-3 py-8 justify-center text-black/40 font-bold uppercase text-sm animate-pulse">
                         <RefreshCw size={16} className="animate-spin" />
                         Groq AI is analysing match data…
                       </div>
@@ -3071,20 +3075,20 @@ export default function MatchReportPage() {
                   {!analysisLoading && analysisText && (
                     <BrutalistCard color="bg-white">
                       {analysisSaved && (
-                        <div className="flex items-center gap-2 mb-4 text-[10px] font-black uppercase text-[#06D6A0] border-b-2 border-black pb-3">
-                          <span className="w-2 h-2 rounded-full bg-[#06D6A0] inline-block" />
+                        <div className="flex items-center gap-2 mb-4 text-[10px] font-black uppercase text-[#006032] border-b-2 border-black pb-3">
+                          <span className="w-2 h-2 rounded-full bg-[#006032] inline-block" />
                           Saved to Supabase
                         </div>
                       )}
-                      <div className="prose prose-sm max-w-none font-mono text-sm leading-relaxed whitespace-pre-wrap text-gray-800">
+                      <div className="prose prose-sm max-w-none font-mono text-sm leading-relaxed whitespace-pre-wrap text-black/80">
                         {analysisText}
                       </div>
                     </BrutalistCard>
                   )}
 
                   {!analysisLoading && !analysisText && (
-                    <BrutalistCard color="bg-[#f8fafc]">
-                      <div className="py-10 text-center text-gray-400 font-bold uppercase text-sm">
+                    <BrutalistCard color="bg-[#ffffff]">
+                      <div className="py-10 text-center text-black/40 font-bold uppercase text-sm">
                         <p className="mb-2">No analysis yet.</p>
                         <p className="text-[10px]">Click "Generate Analysis" to let Groq AI write the match report.</p>
                       </div>
@@ -3095,43 +3099,43 @@ export default function MatchReportPage() {
                 <div className="border-b-4 border-black pb-2 mb-6">
                   <h2 className="text-3xl font-black uppercase tracking-tighter flex items-center gap-3"><Edit3 size={32} /> Match Info</h2>
                 </div>
-                <BrutalistCard color="bg-[#FFD166]">
+                <BrutalistCard color="bg-[#fdc300]">
                   <div className="mb-4">
                     <h3 className="text-lg font-black uppercase border-b-2 border-black pb-1 inline-block">Match Details</h3>
                   </div>
                   <div className="space-y-3 text-sm font-bold">
                     <div className="flex justify-between border-b border-dashed border-black/30 pb-2">
-                      <span className="text-gray-700 uppercase text-xs">Match Name</span>
+                      <span className="text-black/70 uppercase text-xs">Match Name</span>
                       <span>{match.match_name || 'N/A'}</span>
                     </div>
                     <div className="flex justify-between border-b border-dashed border-black/30 pb-2">
-                      <span className="text-gray-700 uppercase text-xs">Date</span>
+                      <span className="text-black/70 uppercase text-xs">Date</span>
                       <span>{match.match_date || 'N/A'}</span>
                     </div>
                     <div className="flex justify-between border-b border-dashed border-black/30 pb-2">
-                      <span className="text-gray-700 uppercase text-xs">Tournament</span>
+                      <span className="text-black/70 uppercase text-xs">Tournament</span>
                       <span>{tournamentName}</span>
                     </div>
                     <div className="flex justify-between border-b border-dashed border-black/30 pb-2">
-                      <span className="text-gray-700 uppercase text-xs">Sport</span>
+                      <span className="text-black/70 uppercase text-xs">Sport</span>
                       <span>{isFutsal ? 'Futsal' : 'Football'}</span>
                     </div>
                     <div className="flex justify-between border-b border-dashed border-black/30 pb-2">
-                      <span className="text-gray-700 uppercase text-xs">Score (DB)</span>
+                      <span className="text-black/70 uppercase text-xs">Score (DB)</span>
                       <span>{match.home_team?.team_name} {dbHomeScore} - {dbAwayScore} {match.away_team?.team_name}</span>
                     </div>
                     <div className="flex justify-between border-b border-dashed border-black/30 pb-2">
-                      <span className="text-gray-700 uppercase text-xs">Score (Events)</span>
+                      <span className="text-black/70 uppercase text-xs">Score (Events)</span>
                       <span>{match.home_team?.team_name} {computedScores.home} - {computedScores.away} {match.away_team?.team_name}</span>
                     </div>
                     {matchVideoUrl && (
                       <div className="flex justify-between border-b border-dashed border-black/30 pb-2">
-                        <span className="text-gray-700 uppercase text-xs">Video</span>
-                        <a href={matchVideoUrl} target="_blank" rel="noreferrer" className="text-[#0077B6] underline truncate max-w-[300px]">{matchVideoUrl}</a>
+                        <span className="text-black/70 uppercase text-xs">Video</span>
+                        <a href={matchVideoUrl} target="_blank" rel="noreferrer" className="text-black underline truncate max-w-[300px]">{matchVideoUrl}</a>
                       </div>
                     )}
                     <div className="flex justify-between">
-                      <span className="text-gray-700 uppercase text-xs">Total Events</span>
+                      <span className="text-black/70 uppercase text-xs">Total Events</span>
                       <span>{enrichedEvents.length}</span>
                     </div>
                   </div>
@@ -3162,7 +3166,7 @@ export default function MatchReportPage() {
         )
       )}
 
-      <footer className="mt-20 p-8 border-t-4 border-black text-center text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">
+      <footer className="mt-20 p-8 border-t-4 border-black text-center text-[10px] font-black uppercase tracking-[0.2em] text-black/40">
         <a href="https://calcioac.com" target="_blank" rel="noreferrer" className="hover:text-black transition-colors">CAC Analytics Engine</a>
       </footer>
     </div>

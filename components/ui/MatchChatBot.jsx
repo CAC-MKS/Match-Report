@@ -106,7 +106,7 @@ export default function MatchChatBot({ matchContext, lang = 'en' }) {
                 const remaining = Math.max(0, DAILY_LIMIT - tokensUsed)
                 const pct = (remaining / DAILY_LIMIT) * 100
                 const Icon = pct > 60 ? BatteryFull : pct > 30 ? Battery : pct > 10 ? BatteryLow : BatteryWarning
-                const color = pct > 30 ? '#7CFC00' : pct > 10 ? '#FFD166' : '#FF4D4D'
+                const color = pct > 30 ? '#006032' : pct > 10 ? '#fdc300' : '#000000'
                 return (
                   <div
                     className="flex items-center gap-1 bg-white text-black px-1.5 py-0.5 border-2 border-black"
@@ -117,10 +117,10 @@ export default function MatchChatBot({ matchContext, lang = 'en' }) {
                   </div>
                 )
               })()}
-              <span className="text-[9px] bg-[#FFD166] text-black px-2 py-0.5 font-black uppercase tracking-wider">
+              <span className="text-[9px] bg-[#fdc300] text-black px-2 py-0.5 font-black uppercase tracking-wider">
                 {t('matchDataOnly')}
               </span>
-              <button onClick={() => setOpen(false)} className="hover:text-[#FFD166]">
+              <button onClick={() => setOpen(false)} className="hover:text-[#fdc300]">
                 <X size={16} />
               </button>
             </div>
@@ -129,7 +129,7 @@ export default function MatchChatBot({ matchContext, lang = 'en' }) {
           {/* Messages */}
           <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-3 text-sm">
             {messages.length === 0 && (
-              <div className="text-center text-gray-400 text-xs uppercase font-bold mt-8 px-4">
+              <div className="text-center text-black/40 text-xs uppercase font-bold mt-8 px-4">
                 <Bot size={28} className="mx-auto mb-2 opacity-30" />
                 Ask anything about this match — stats, players, goals, pressing, and more.
               </div>
@@ -139,7 +139,7 @@ export default function MatchChatBot({ matchContext, lang = 'en' }) {
                 <div className={`max-w-[85%] px-3 py-2 text-xs font-mono border-2 border-black leading-relaxed ${
                   m.role === 'user'
                     ? 'bg-black text-white'
-                    : 'bg-[#FFD166] text-black'
+                    : 'bg-[#fdc300] text-black'
                 }`}>
                   {m.content}
                 </div>
@@ -147,7 +147,7 @@ export default function MatchChatBot({ matchContext, lang = 'en' }) {
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="px-3 py-2 border-2 border-black bg-gray-100 text-xs font-mono flex items-center gap-2">
+                <div className="px-3 py-2 border-2 border-black bg-white text-xs font-mono flex items-center gap-2">
                   <Loader2 size={12} className="animate-spin" /> Analysing...
                 </div>
               </div>
@@ -163,13 +163,13 @@ export default function MatchChatBot({ matchContext, lang = 'en' }) {
               onChange={e => setInput(e.target.value)}
               onKeyDown={handleKey}
               placeholder={t('askAboutMatch')}
-              className="flex-1 px-3 py-2 text-xs font-mono outline-none border-none bg-white placeholder-gray-400"
+              className="flex-1 px-3 py-2 text-xs font-mono outline-none border-none bg-white placeholder-black/40"
               disabled={loading}
             />
             <button
               onClick={sendMessage}
               disabled={loading || !input.trim()}
-              className="bg-black text-white px-4 flex items-center justify-center hover:bg-[#FFD166] hover:text-black disabled:opacity-40 transition-colors border-l-4 border-black"
+              className="bg-black text-white px-4 flex items-center justify-center hover:bg-[#fdc300] hover:text-black disabled:opacity-40 transition-colors border-l-4 border-black"
             >
               <Send size={14} />
             </button>
@@ -180,7 +180,7 @@ export default function MatchChatBot({ matchContext, lang = 'en' }) {
       {/* Toggle button */}
       <button
         onClick={() => setOpen(o => !o)}
-        className="bg-black text-white w-14 h-14 border-4 border-black shadow-[4px_4px_0px_0px_#FFD166] flex items-center justify-center hover:bg-[#FFD166] hover:text-black transition-colors"
+        className="bg-black text-white w-14 h-14 border-4 border-black shadow-[4px_4px_0px_0px_#fdc300] flex items-center justify-center hover:bg-[#fdc300] hover:text-black transition-colors"
       >
         {open ? <X size={22} /> : <MessageCircle size={22} />}
       </button>

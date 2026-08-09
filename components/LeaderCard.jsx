@@ -22,12 +22,12 @@ export default function LeaderCard({ leader, lang = 'en' }) {
         <div className={`absolute inset-0 backface-hidden border-2 border-black p-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] bg-white flex flex-col justify-between border-t-8 ${teamBorderClass(topPlayer.teamId)}`}>
           <div className="mb-2">
             <div className="flex justify-between items-start mb-1">
-              <div className="text-[10px] font-black text-gray-500 uppercase tracking-widest leading-tight">{leader.action}</div>
-              <div className="text-[8px] uppercase font-bold text-gray-400 bg-gray-100 px-1 border border-gray-300">{t('tapToFlip')}</div>
+              <div className="text-[10px] font-black text-black/50 uppercase tracking-widest leading-tight">{leader.action}</div>
+              <div className="text-[8px] uppercase font-bold text-black/40 bg-white px-1 border border-black/30">{t('tapToFlip')}</div>
             </div>
             <div className="text-4xl font-black leading-none">{topPlayer.count}</div>
           </div>
-          <div className="pt-2 border-t border-dashed border-gray-200">
+          <div className="pt-2 border-t border-dashed border-black/20">
             <div className="text-xs font-bold uppercase truncate" title={topPlayer.playerName}>
               #{topPlayer.jerseyNo} {topPlayer.playerName}
             </div>
@@ -37,7 +37,7 @@ export default function LeaderCard({ leader, lang = 'en' }) {
           </div>
         </div>
         {/* Back */}
-        <div className="absolute inset-0 backface-hidden rotate-y-180 border-2 border-black p-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] bg-[#FFD166] flex flex-col">
+        <div className="absolute inset-0 backface-hidden rotate-y-180 border-2 border-black p-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] bg-[#fdc300] flex flex-col">
           <div className="text-[10px] font-black text-black uppercase tracking-widest leading-tight border-b-2 border-black pb-1 mb-2 flex justify-between items-center">
             <span>{leader.action} {t('runnersUp')}</span>
             <span className="text-[10px]">{t('back')}</span>

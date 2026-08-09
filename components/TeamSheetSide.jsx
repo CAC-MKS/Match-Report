@@ -6,7 +6,7 @@ const SubBadge = ({ sub }) => {
   if (!sub) return null
   const isOff = sub.direction === 'off'
   const Icon = isOff ? ArrowDown : ArrowUp
-  const bg = isOff ? 'bg-[#D90429]' : 'bg-[#06D6A0]'
+  const bg = isOff ? 'bg-black' : 'bg-[#006032]'
   const title = `${isOff ? 'Subbed Off' : 'Subbed On'}${sub.minute != null ? ` at ${sub.minute}'` : ''}`
   return (
     <span title={title} className={`inline-flex items-center gap-0.5 ${bg} text-white px-1 py-0.5 border border-black text-[9px] font-black leading-none shrink-0`}>
@@ -28,7 +28,7 @@ export default function TeamSheetSide({ teamName, roster, colorClass, lang = 'en
         <section>
           <div className="space-y-1.5">
             {roster.starters.map((p, idx) => (
-              <div key={idx} className="flex items-center justify-between text-sm font-bold border-b border-gray-100 pb-1 gap-2">
+              <div key={idx} className="flex items-center justify-between text-sm font-bold border-b border-black/10 pb-1 gap-2">
                 <span className="flex items-center gap-3 min-w-0">
                   <span className="w-5 h-5 flex items-center justify-center bg-black text-white text-[10px] leading-none shrink-0">
                     {p.jersey_no || '-'}
@@ -36,7 +36,7 @@ export default function TeamSheetSide({ teamName, roster, colorClass, lang = 'en
                   <span className="uppercase truncate">{p.players?.player_name}</span>
                   <SubBadge sub={p.sub} />
                 </span>
-                <span className="text-[10px] font-black text-gray-400 uppercase w-8 text-right shrink-0">
+                <span className="text-[10px] font-black text-black/40 uppercase w-8 text-right shrink-0">
                   {p.position || p.players?.position || 'POS'}
                 </span>
               </div>
@@ -46,7 +46,7 @@ export default function TeamSheetSide({ teamName, roster, colorClass, lang = 'en
         <section>
           <div className="space-y-1.5 opacity-80">
             {roster.subs.length > 0 ? roster.subs.map((p, idx) => (
-              <div key={idx} className="flex items-center justify-between text-sm font-bold border-b border-gray-100 pb-1 italic gap-2">
+              <div key={idx} className="flex items-center justify-between text-sm font-bold border-b border-black/10 pb-1 italic gap-2">
                 <span className="flex items-center gap-3 min-w-0">
                   <span className="w-5 h-5 flex items-center justify-center border border-black text-black text-[10px] leading-none shrink-0">
                     {p.jersey_no || '-'}
@@ -54,12 +54,12 @@ export default function TeamSheetSide({ teamName, roster, colorClass, lang = 'en
                   <span className="uppercase truncate">{p.players?.player_name}</span>
                   <SubBadge sub={p.sub} />
                 </span>
-                <span className="text-[10px] font-black text-gray-400 uppercase w-8 text-right shrink-0">
+                <span className="text-[10px] font-black text-black/40 uppercase w-8 text-right shrink-0">
                   {p.position || p.players?.position || 'SUB'}
                 </span>
               </div>
             )) : (
-              <div className="text-xs font-bold text-gray-300 uppercase">{t('noneRegistered')}</div>
+              <div className="text-xs font-bold text-black/30 uppercase">{t('noneRegistered')}</div>
             )}
           </div>
         </section>

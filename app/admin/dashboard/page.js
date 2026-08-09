@@ -46,14 +46,14 @@ export default function AdminDashboardPage() {
   }
 
   const statusColor = (status) => {
-    if (status === 'Done') return 'bg-[#06D6A0] text-black'
-    if (status === 'Live') return 'bg-[#D90429] text-white'
-    return 'bg-gray-200 text-black'
+    if (status === 'Done') return 'bg-[#006032] text-white'
+    if (status === 'Live') return 'bg-[#fdc300] text-black'
+    return 'bg-white text-black border border-black'
   }
 
   if (!authChecked) {
     return (
-      <div className="min-h-screen bg-[#f8fafc] font-mono flex items-center justify-center">
+      <div className="min-h-screen bg-white font-mono flex items-center justify-center">
         <div className="flex items-center gap-3 text-xl font-bold uppercase">
           <RefreshCw className="animate-spin" /> Verifying session...
         </div>
@@ -62,7 +62,7 @@ export default function AdminDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] font-mono flex flex-col">
+    <div className="min-h-screen bg-white font-mono flex flex-col">
       {/* Header */}
       <header className="bg-black text-white p-6 border-b-4 border-black">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
@@ -70,7 +70,7 @@ export default function AdminDashboardPage() {
             <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tighter leading-none">
               Admin Dashboard
             </h1>
-            <p className="text-[#06D6A0] font-black uppercase tracking-[0.3em] text-xs mt-2">
+            <p className="text-[#006032] font-black uppercase tracking-[0.3em] text-xs mt-2">
               {user?.email}
             </p>
           </div>
@@ -83,7 +83,7 @@ export default function AdminDashboardPage() {
             </Link>
             <button
               onClick={handleLogout}
-              className="border-2 border-[#D90429] px-4 py-2 font-bold uppercase text-xs text-[#D90429] hover:bg-[#D90429] hover:text-white transition-all flex items-center gap-2"
+              className="border-2 border-[#fdc300] px-4 py-2 font-bold uppercase text-xs text-[#fdc300] hover:bg-[#fdc300] hover:text-black transition-all flex items-center gap-2"
             >
               <LogOut size={14} />
               Logout
@@ -93,20 +93,20 @@ export default function AdminDashboardPage() {
       </header>
 
       {/* Stats Bar */}
-      <div className="border-b-4 border-black bg-[#FFD166] p-4">
+      <div className="border-b-4 border-black bg-[#fdc300] p-4">
         <div className="max-w-7xl mx-auto flex items-center gap-8">
           <div className="text-xs font-black uppercase">
             <span className="text-3xl font-black mr-2">{matches.length}</span>
             Total Matches
           </div>
           <div className="text-xs font-black uppercase">
-            <span className="text-3xl font-black mr-2 text-[#0077B6]">
+            <span className="text-3xl font-black mr-2 text-black">
               {matches.filter(m => m.status === 'Done').length}
             </span>
             Completed
           </div>
           <div className="text-xs font-black uppercase">
-            <span className="text-3xl font-black mr-2 text-[#D90429]">
+            <span className="text-3xl font-black mr-2 text-black">
               {matches.filter(m => m.status !== 'Done').length}
             </span>
             Pending
@@ -138,44 +138,44 @@ export default function AdminDashboardPage() {
 
             {matches.length === 0 ? (
               <div className="py-16 text-center">
-                <p className="text-gray-400 font-black uppercase">No matches found.</p>
+                <p className="text-black/40 font-black uppercase">No matches found.</p>
               </div>
             ) : (
               matches.map((m, idx) => (
                 <div
                   key={m.match_id}
-                  className={`grid grid-cols-[1fr_auto_auto_auto_auto_auto] gap-4 px-4 py-4 items-center border-b border-gray-100 hover:bg-gray-50 transition-all ${idx % 2 === 0 ? '' : 'bg-gray-50/50'}`}
+                  className={`grid grid-cols-[1fr_auto_auto_auto_auto_auto] gap-4 px-4 py-4 items-center border-b border-black/10 hover:bg-black/5 transition-all ${idx % 2 === 0 ? '' : 'bg-black/5'}`}
                 >
                   {/* Match Name */}
                   <div>
                     <p className="font-black uppercase text-sm leading-tight">
                       <span className={teamTextClass(m.home_team_id)}>{m.home_team?.team_name}</span>
-                      <span className="text-gray-400 mx-2">vs</span>
+                      <span className="text-black/40 mx-2">vs</span>
                       <span className={teamTextClass(m.away_team_id)}>{m.away_team?.team_name}</span>
                     </p>
                     {m.match_name && (
-                      <p className="text-[10px] text-gray-400 font-bold uppercase mt-0.5">{m.match_name}</p>
+                      <p className="text-[10px] text-black/40 font-bold uppercase mt-0.5">{m.match_name}</p>
                     )}
                     {m.tournament_name && (
-                      <p className="text-[10px] text-gray-500 font-black uppercase mt-0.5">{m.tournament_name}</p>
+                      <p className="text-[10px] text-black/50 font-black uppercase mt-0.5">{m.tournament_name}</p>
                     )}
                   </div>
 
                   {/* Date */}
-                  <div className="text-xs font-bold text-gray-500 whitespace-nowrap">
+                  <div className="text-xs font-bold text-black/50 whitespace-nowrap">
                     {m.match_date || '—'}
                   </div>
 
                   {/* Score */}
                   <div className="text-sm font-black whitespace-nowrap">
                     <span className={teamTextClass(m.home_team_id)}>{m.home_team_score ?? '?'}</span>
-                    <span className="text-gray-300 mx-1">-</span>
+                    <span className="text-black/30 mx-1">-</span>
                     <span className={teamTextClass(m.away_team_id)}>{m.away_team_score ?? '?'}</span>
                   </div>
 
                   {/* Sport */}
                   <div>
-                    <span className={`border border-black px-2 py-0.5 text-[9px] font-black uppercase ${m.is_futsal ? 'bg-[#06D6A0] text-black' : 'bg-[#0077B6] text-white'}`}>
+                    <span className={`border border-black px-2 py-0.5 text-[9px] font-black uppercase ${m.is_futsal ? 'bg-[#006032] text-white' : 'bg-black text-white'}`}>
                       {m.is_futsal ? 'Futsal' : 'Football'}
                     </span>
                   </div>
@@ -191,7 +191,7 @@ export default function AdminDashboardPage() {
                   <div>
                     <Link
                       href={`/admin/dashboard/match/${m.match_id}`}
-                      className="flex items-center gap-1.5 border-2 border-black px-3 py-1.5 font-black uppercase text-[10px] bg-white hover:bg-[#FFD166] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-y-0.5 hover:shadow-none transition-all"
+                      className="flex items-center gap-1.5 border-2 border-black px-3 py-1.5 font-black uppercase text-[10px] bg-white hover:bg-[#fdc300] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-y-0.5 hover:shadow-none transition-all"
                     >
                       <Edit3 size={12} />
                       Edit
@@ -204,7 +204,7 @@ export default function AdminDashboardPage() {
         )}
       </main>
 
-      <footer className="mt-auto p-6 border-t-4 border-black text-center text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">
+      <footer className="mt-auto p-6 border-t-4 border-black text-center text-[10px] font-black uppercase tracking-[0.2em] text-black/40">
         CAC Admin Panel
       </footer>
     </div>

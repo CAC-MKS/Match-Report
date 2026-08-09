@@ -79,7 +79,7 @@ export const drawPitchMarkings = (ctx, w, h, isFutsal, PITCH_CONFIG) => {
   }
 
   // Goals
-  ctx.strokeStyle = '#D90429'
+  ctx.strokeStyle = '#000000'
   ctx.lineWidth = 5
   ctx.beginPath()
   ctx.moveTo(scaleX(0), scaleY(cfg.goalYMin))

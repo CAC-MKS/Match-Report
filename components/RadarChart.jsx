@@ -9,8 +9,8 @@ export default function RadarChart({ p1Data, p2Data, maxes }) {
 
   const p1Color = teamHex(p1Data.info?.team_id)
   const p2Color = teamHex(p2Data.info?.team_id)
-  const p1Fill = isMksTeam(p1Data.info?.team_id) ? 'rgba(0, 96, 50, 0.25)' : 'rgba(75, 85, 99, 0.25)'
-  const p2Fill = isMksTeam(p2Data.info?.team_id) ? 'rgba(0, 96, 50, 0.25)' : 'rgba(75, 85, 99, 0.25)'
+  const p1Fill = isMksTeam(p1Data.info?.team_id) ? 'rgba(0, 96, 50, 0.25)' : 'rgba(0, 0, 0, 0.25)'
+  const p2Fill = isMksTeam(p2Data.info?.team_id) ? 'rgba(0, 96, 50, 0.25)' : 'rgba(0, 0, 0, 0.25)'
 
   const size = 300
   const center = size / 2
@@ -42,7 +42,7 @@ export default function RadarChart({ p1Data, p2Data, maxes }) {
             key={`level-${levelIdx}`}
             points={metrics.map((_, i) => getPoint(level, 1, i)).join(' ')}
             fill="none"
-            stroke="#e5e7eb"
+            stroke="rgba(0,0,0,0.15)"
             strokeWidth="1"
             strokeDasharray={level < 1 ? '2,2' : ''}
           />
@@ -55,7 +55,7 @@ export default function RadarChart({ p1Data, p2Data, maxes }) {
               x1={center} y1={center}
               x2={center + radius * Math.cos(angle)}
               y2={center + radius * Math.sin(angle)}
-              stroke="#e5e7eb" strokeWidth="1"
+              stroke="rgba(0,0,0,0.15)" strokeWidth="1"
             />
           )
         })}
@@ -74,7 +74,7 @@ export default function RadarChart({ p1Data, p2Data, maxes }) {
               dominantBaseline="middle"
               fontSize="11"
               fontWeight="bold"
-              fill="#374151"
+              fill="#000000"
               className="uppercase"
             >
               {m.label}
@@ -112,12 +112,12 @@ export default function RadarChart({ p1Data, p2Data, maxes }) {
       </svg>
       {tooltip && (
         <div className="absolute top-0 left-1/2 -translate-x-1/2 -mt-4 bg-white border-2 border-black p-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] z-20 whitespace-nowrap pointer-events-none">
-          <div className="text-[10px] font-black uppercase text-gray-500 border-b-2 border-black pb-1 mb-2">{tooltip.metric} Overview</div>
+          <div className="text-[10px] font-black uppercase text-black/50 border-b-2 border-black pb-1 mb-2">{tooltip.metric} Overview</div>
           <div className="text-sm font-bold flex flex-col gap-1">
             <span className="uppercase" style={{ color: tooltip.color }}>{tooltip.player}</span>
             <div className="text-black">
               Player Value: <span className="font-black text-lg">{tooltip.val}</span>
-              <span className="text-[10px] text-gray-500 ml-2">(Match Max: {tooltip.max})</span>
+              <span className="text-[10px] text-black/50 ml-2">(Match Max: {tooltip.max})</span>
             </div>
           </div>
         </div>

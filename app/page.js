@@ -54,7 +54,7 @@ export default function HomePage() {
   }, [matches, tournamentFilter, sportFilter])
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] font-mono">
+    <div className="min-h-screen bg-white font-mono">
       {/* Header */}
       <header className="bg-mks-green text-white p-6 border-b-4 border-black">
         <div className="max-w-7xl mx-auto flex justify-between items-start">
@@ -84,7 +84,7 @@ export default function HomePage() {
       </header>
 
       {/* Filter Bar */}
-      <div className="border-b-4 border-black bg-[#FFD166] p-4">
+      <div className="border-b-4 border-black bg-[#fdc300] p-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center gap-4 flex-wrap">
           <div className="flex items-center gap-2 text-black font-bold">
             <ChevronDown size={20} />
@@ -130,10 +130,10 @@ export default function HomePage() {
               >
                 {/* Badges */}
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="bg-[#FFD166] border-2 border-black px-2 py-1 text-[10px] font-black uppercase">
+                  <span className="bg-[#fdc300] border-2 border-black px-2 py-1 text-[10px] font-black uppercase">
                     {m.tournament_name || 'CAC'}
                   </span>
-                  <span className={`border-2 border-black px-2 py-1 text-[10px] font-black uppercase ${m.is_futsal ? 'bg-[#06D6A0] text-black' : 'bg-[#0077B6] text-white'}`}>
+                  <span className={`border-2 border-black px-2 py-1 text-[10px] font-black uppercase ${m.is_futsal ? 'bg-[#006032] text-white' : 'bg-black text-white'}`}>
                     {m.is_futsal ? t('futsal') : t('football')}
                   </span>
                 </div>
@@ -143,35 +143,35 @@ export default function HomePage() {
                   <span className={teamTextClass(m.home_team_id)}>{m.home_team?.team_name}</span>
                   {' '}
                   <span className={`${teamTextClass(m.home_team_id)} text-2xl`}>{m.home_team_score ?? 0}</span>
-                  <span className="text-gray-400 mx-2">-</span>
+                  <span className="text-black/40 mx-2">-</span>
                   <span className={`${teamTextClass(m.away_team_id)} text-2xl`}>{m.away_team_score ?? 0}</span>
                   {' '}
                   <span className={teamTextClass(m.away_team_id)}>{m.away_team?.team_name}</span>
                 </h2>
 
-                <p className="text-xs font-bold text-gray-400 mb-6">
+                <p className="text-xs font-bold text-black/40 mb-6">
                   {m.match_date} &bull; {m.match_name}
                 </p>
 
                 <div className="mt-auto">
                   <Link
                     href={`/match/${m.match_id}`}
-                    className="border-2 border-black px-6 py-2 font-bold uppercase text-sm bg-white hover:bg-[#FFD166] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all inline-block"
+                    className="border-2 border-black px-6 py-2 font-bold uppercase text-sm bg-white hover:bg-[#fdc300] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all inline-block"
                   >
                     {t('viewReport')}
                   </Link>
                 </div>
               </div>
             )) : (
-              <div className="col-span-full py-16 border-4 border-dashed border-gray-200 text-center">
-                <p className="text-gray-400 font-black uppercase">{t('noMatchesFound')}</p>
+              <div className="col-span-full py-16 border-4 border-dashed border-black/20 text-center">
+                <p className="text-black/40 font-black uppercase">{t('noMatchesFound')}</p>
               </div>
             )}
           </div>
         )}
       </main>
 
-      <footer className="mt-20 p-8 border-t-4 border-black text-center text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">
+      <footer className="mt-20 p-8 border-t-4 border-black text-center text-[10px] font-black uppercase tracking-[0.2em] text-black/40">
         <a href="https://calcioac.com" target="_blank" rel="noreferrer" className="hover:text-black transition-colors">CAC Analytics Engine</a>
       </footer>
     </div>

@@ -250,7 +250,7 @@ export default function EditMatchPage() {
 
   if (!authChecked || loading) {
     return (
-      <div className="min-h-screen bg-[#f8fafc] font-mono flex items-center justify-center">
+      <div className="min-h-screen bg-white font-mono flex items-center justify-center">
         <div className="flex items-center gap-3 text-xl font-bold uppercase">
           <RefreshCw className="animate-spin" /> Loading match...
         </div>
@@ -259,7 +259,7 @@ export default function EditMatchPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] font-mono flex flex-col">
+    <div className="min-h-screen bg-white font-mono flex flex-col">
       {/* Header */}
       <header className="bg-black text-white p-6 border-b-4 border-black">
         <div className="max-w-7xl mx-auto flex justify-between items-center">
@@ -267,7 +267,7 @@ export default function EditMatchPage() {
             <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tighter leading-none">
               Edit Match
             </h1>
-            <p className="text-[#FFD166] font-black uppercase tracking-[0.2em] text-xs mt-2">
+            <p className="text-[#fdc300] font-black uppercase tracking-[0.2em] text-xs mt-2">
               {homeTeamName} vs {awayTeamName}
             </p>
           </div>
@@ -284,14 +284,14 @@ export default function EditMatchPage() {
       <main className="p-6 md:p-8 max-w-7xl mx-auto w-full flex-1">
         {/* Status Messages */}
         {saveMsg && (
-          <div className="border-2 border-[#06D6A0] bg-[#06D6A0]/10 p-3 mb-6">
-            <p className="text-xs font-black text-[#06D6A0] uppercase">{saveMsg}</p>
+          <div className="border-2 border-[#006032] bg-[#006032]/10 p-3 mb-6">
+            <p className="text-xs font-black text-[#006032] uppercase">{saveMsg}</p>
           </div>
         )}
         {error && (
-          <div className="border-2 border-[#D90429] bg-[#D90429]/10 p-3 mb-6">
-            <p className="text-xs font-black text-[#D90429] uppercase">{error}</p>
-            <button onClick={() => setError(null)} className="text-[9px] font-black underline text-[#D90429] mt-1">Dismiss</button>
+          <div className="border-2 border-black bg-black p-3 mb-6">
+            <p className="text-xs font-black text-white uppercase">{error}</p>
+            <button onClick={() => setError(null)} className="text-[9px] font-black underline text-white mt-1">Dismiss</button>
           </div>
         )}
 
@@ -303,50 +303,50 @@ export default function EditMatchPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-widest text-gray-500 mb-2">Match Name</label>
+                <label className="block text-[10px] font-black uppercase tracking-widest text-black/50 mb-2">Match Name</label>
                 <input
                   type="text"
                   value={matchName}
                   onChange={e => setMatchName(e.target.value)}
-                  className="w-full border-2 border-black p-3 font-bold text-sm focus:outline-none focus:border-[#0077B6] bg-white"
+                  className="w-full border-2 border-black p-3 font-bold text-sm focus:outline-none focus:border-black bg-white"
                   placeholder="e.g. Group Stage Match 3"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-widest text-gray-500 mb-2">Match Date</label>
+                <label className="block text-[10px] font-black uppercase tracking-widest text-black/50 mb-2">Match Date</label>
                 <input
                   type="date"
                   value={matchDate}
                   onChange={e => setMatchDate(e.target.value)}
-                  className="w-full border-2 border-black p-3 font-bold text-sm focus:outline-none focus:border-[#0077B6] bg-white"
+                  className="w-full border-2 border-black p-3 font-bold text-sm focus:outline-none focus:border-black bg-white"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-widest text-gray-500 mb-2">Tournament Name</label>
+                <label className="block text-[10px] font-black uppercase tracking-widest text-black/50 mb-2">Tournament Name</label>
                 <input
                   type="text"
                   value={tournamentName}
                   onChange={e => setTournamentName(e.target.value)}
-                  className="w-full border-2 border-black p-3 font-bold text-sm focus:outline-none focus:border-[#0077B6] bg-white"
+                  className="w-full border-2 border-black p-3 font-bold text-sm focus:outline-none focus:border-black bg-white"
                   placeholder="e.g. CAC Summer Cup"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-widest text-gray-500 mb-2">Video URL</label>
+                <label className="block text-[10px] font-black uppercase tracking-widest text-black/50 mb-2">Video URL</label>
                 <input
                   type="url"
                   value={videoUrl}
                   onChange={e => setVideoUrl(e.target.value)}
-                  className="w-full border-2 border-black p-3 font-bold text-sm focus:outline-none focus:border-[#0077B6] bg-white"
+                  className="w-full border-2 border-black p-3 font-bold text-sm focus:outline-none focus:border-black bg-white"
                   placeholder="https://youtube.com/..."
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-widest text-gray-500 mb-2">
+                <label className="block text-[10px] font-black uppercase tracking-widest text-black/50 mb-2">
                   Home Score ({homeTeamName})
                 </label>
                 <input
@@ -354,13 +354,13 @@ export default function EditMatchPage() {
                   min="0"
                   value={homeScore}
                   onChange={e => setHomeScore(e.target.value)}
-                  className="w-full border-2 border-black p-3 font-bold text-sm focus:outline-none focus:border-[#0077B6] bg-white"
+                  className="w-full border-2 border-black p-3 font-bold text-sm focus:outline-none focus:border-black bg-white"
                   placeholder="0"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-widest text-gray-500 mb-2">
+                <label className="block text-[10px] font-black uppercase tracking-widest text-black/50 mb-2">
                   Away Score ({awayTeamName})
                 </label>
                 <input
@@ -368,17 +368,17 @@ export default function EditMatchPage() {
                   min="0"
                   value={awayScore}
                   onChange={e => setAwayScore(e.target.value)}
-                  className="w-full border-2 border-black p-3 font-bold text-sm focus:outline-none focus:border-[#0077B6] bg-white"
+                  className="w-full border-2 border-black p-3 font-bold text-sm focus:outline-none focus:border-black bg-white"
                   placeholder="0"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-widest text-gray-500 mb-2">Status</label>
+                <label className="block text-[10px] font-black uppercase tracking-widest text-black/50 mb-2">Status</label>
                 <select
                   value={status}
                   onChange={e => setStatus(e.target.value)}
-                  className="w-full border-2 border-black p-3 font-black uppercase text-sm focus:outline-none focus:border-[#0077B6] bg-white cursor-pointer"
+                  className="w-full border-2 border-black p-3 font-black uppercase text-sm focus:outline-none focus:border-black bg-white cursor-pointer"
                 >
                   <option value="Pending">Pending</option>
                   <option value="Live">Live</option>
@@ -387,19 +387,19 @@ export default function EditMatchPage() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-widest text-gray-500 mb-2">Sport Type</label>
+                <label className="block text-[10px] font-black uppercase tracking-widest text-black/50 mb-2">Sport Type</label>
                 <div className="flex gap-3 mt-3">
                   <button
                     type="button"
                     onClick={() => setIsFutsal(false)}
-                    className={`flex-1 border-2 border-black py-3 font-black uppercase text-xs transition-all ${!isFutsal ? 'bg-[#0077B6] text-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]' : 'bg-white text-black hover:bg-gray-50'}`}
+                    className={`flex-1 border-2 border-black py-3 font-black uppercase text-xs transition-all ${!isFutsal ? 'bg-black text-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]' : 'bg-white text-black hover:bg-black/5'}`}
                   >
                     Football
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsFutsal(true)}
-                    className={`flex-1 border-2 border-black py-3 font-black uppercase text-xs transition-all ${isFutsal ? 'bg-[#06D6A0] text-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]' : 'bg-white text-black hover:bg-gray-50'}`}
+                    className={`flex-1 border-2 border-black py-3 font-black uppercase text-xs transition-all ${isFutsal ? 'bg-[#006032] text-white shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]' : 'bg-white text-black hover:bg-black/5'}`}
                   >
                     Futsal
                   </button>
@@ -407,11 +407,11 @@ export default function EditMatchPage() {
               </div>
             </div>
 
-            <div className="mt-6 pt-6 border-t-2 border-dashed border-gray-200">
+            <div className="mt-6 pt-6 border-t-2 border-dashed border-black/20">
               <button
                 onClick={handleSaveMatch}
                 disabled={saving}
-                className="flex items-center gap-2 border-2 border-black px-8 py-3 font-black uppercase text-sm bg-black text-white hover:bg-[#0077B6] hover:border-[#0077B6] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center gap-2 border-2 border-black px-8 py-3 font-black uppercase text-sm bg-black text-white hover:bg-black hover:border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Save size={16} />
                 {saving ? 'Saving...' : 'Save Match Details'}
@@ -432,13 +432,13 @@ export default function EditMatchPage() {
               <div key={teamId} className={`border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] bg-white overflow-hidden border-t-8 ${colorClass}`}>
                 <div className="bg-black text-white px-4 py-3 flex items-center justify-between">
                   <h3 className="font-black uppercase text-sm">{teamName}</h3>
-                  <span className="text-[10px] font-bold text-gray-400">{lineup.length} players</span>
+                  <span className="text-[10px] font-bold text-black/40">{lineup.length} players</span>
                 </div>
 
                 {/* Existing Lineup */}
-                <div className="divide-y divide-gray-100">
+                <div className="divide-y divide-black/10">
                   {lineup.length === 0 ? (
-                    <div className="p-6 text-center text-xs font-black uppercase text-gray-300">No players registered</div>
+                    <div className="p-6 text-center text-xs font-black uppercase text-black/30">No players registered</div>
                   ) : (
                     lineup.map(player => (
                       <div key={player.lineup_id} className="p-3 flex items-center gap-3">
@@ -472,7 +472,7 @@ export default function EditMatchPage() {
                         </label>
                         <button
                           onClick={() => handleDeleteLineup(player.lineup_id)}
-                          className="text-[#D90429] hover:text-[#D90429]/60 transition-all"
+                          className="text-black hover:text-black/60 transition-all"
                           title="Remove player"
                         >
                           <Trash2 size={14} />
@@ -483,8 +483,8 @@ export default function EditMatchPage() {
                 </div>
 
                 {/* Add Player Form */}
-                <div className="border-t-2 border-dashed border-gray-200 p-4 bg-gray-50">
-                  <p className="text-[10px] font-black uppercase text-gray-400 mb-3 flex items-center gap-1">
+                <div className="border-t-2 border-dashed border-black/20 p-4 bg-black/5">
+                  <p className="text-[10px] font-black uppercase text-black/40 mb-3 flex items-center gap-1">
                     <Plus size={10} /> Add Player
                   </p>
                   <div className="flex flex-col gap-2">
@@ -523,7 +523,7 @@ export default function EditMatchPage() {
                     </div>
                     <button
                       onClick={() => handleAddPlayer(teamId)}
-                      className="border-2 border-black px-4 py-2 font-black uppercase text-xs bg-white hover:bg-[#FFD166] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-y-0.5 hover:shadow-none transition-all flex items-center justify-center gap-1"
+                      className="border-2 border-black px-4 py-2 font-black uppercase text-xs bg-white hover:bg-[#fdc300] shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-y-0.5 hover:shadow-none transition-all flex items-center justify-center gap-1"
                     >
                       <Plus size={12} /> Add to Lineup
                     </button>
@@ -535,10 +535,10 @@ export default function EditMatchPage() {
         </section>
 
         {/* Quick Nav */}
-        <div className="flex gap-4 items-center pt-4 border-t-2 border-dashed border-gray-200">
+        <div className="flex gap-4 items-center pt-4 border-t-2 border-dashed border-black/20">
           <Link
             href={`/match/${id}`}
-            className="border-2 border-black px-6 py-2 font-bold uppercase text-sm bg-white hover:bg-[#FFD166] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all"
+            className="border-2 border-black px-6 py-2 font-bold uppercase text-sm bg-white hover:bg-[#fdc300] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none transition-all"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -546,14 +546,14 @@ export default function EditMatchPage() {
           </Link>
           <Link
             href="/admin/dashboard"
-            className="text-xs font-black uppercase text-gray-400 hover:text-black transition-all flex items-center gap-1"
+            className="text-xs font-black uppercase text-black/40 hover:text-black transition-all flex items-center gap-1"
           >
             <ArrowLeft size={12} /> Back to Dashboard
           </Link>
         </div>
       </main>
 
-      <footer className="mt-auto p-6 border-t-4 border-black text-center text-[10px] font-black uppercase tracking-[0.2em] text-gray-400">
+      <footer className="mt-auto p-6 border-t-4 border-black text-center text-[10px] font-black uppercase tracking-[0.2em] text-black/40">
         CAC Admin Panel
       </footer>
     </div>

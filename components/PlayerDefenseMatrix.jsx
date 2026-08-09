@@ -23,8 +23,8 @@ export default function PlayerDefenseMatrix({
   attackerTeamId,
   actionFilter = 'ALL',
   aerialMatches = [],
-  defenderColor = '#0077B6',
-  attackerColor = '#D90429',
+  defenderColor = '#000000',
+  attackerColor = '#000000',
   defenderTeamName = 'Home',
   attackerTeamName = 'Away',
 }) {
@@ -120,7 +120,7 @@ export default function PlayerDefenseMatrix({
 
   if (rowPlayers.length === 0 || colPlayers.length === 0) {
     return (
-      <div className="border-4 border-dashed border-gray-200 p-6 text-center text-[10px] font-black uppercase text-gray-400">
+      <div className="border-4 border-dashed border-black/20 p-6 text-center text-[10px] font-black uppercase text-black/40">
         No {actionFilter === 'ALL' ? 'defensive' : actionFilter.toLowerCase()} events from {defenderTeamName} against {attackerTeamName} players for this filter
       </div>
     )
@@ -133,14 +133,14 @@ export default function PlayerDefenseMatrix({
         <span className="opacity-90">vs</span>
         <span>{attackerTeamName} Attack</span>
       </div>
-      <div className="px-3 py-1.5 text-[9px] font-bold uppercase text-gray-500 border-b border-gray-200">
+      <div className="px-3 py-1.5 text-[9px] font-bold uppercase text-black/50 border-b border-black/20">
         {totalEvents} events · max {maxCount} per pair
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-[10px] font-black uppercase">
           <thead>
-            <tr className="bg-gray-50 border-b-2 border-black">
-              <th className="px-2 py-1 text-left text-gray-500 sticky left-0 bg-gray-50 z-10">Defender ↓ / Attacker →</th>
+            <tr className="bg-white border-b-2 border-black">
+              <th className="px-2 py-1 text-left text-black/50 sticky left-0 bg-white z-10">Defender ↓ / Attacker →</th>
               {colPlayers.map(p => (
                 <th key={p.player_id} className="px-1.5 py-1 text-center min-w-[34px]" style={{ color: attackerColor }} title={p.players?.player_name}>
                   #{p.jersey_no}
@@ -150,8 +150,8 @@ export default function PlayerDefenseMatrix({
           </thead>
           <tbody>
             {rowPlayers.map(rp => (
-              <tr key={rp.player_id} className="border-b border-gray-100">
-                <th className="px-2 py-1 text-left sticky left-0 bg-white z-10 border-r border-gray-200" style={{ color: defenderColor }}>
+              <tr key={rp.player_id} className="border-b border-black/10">
+                <th className="px-2 py-1 text-left sticky left-0 bg-white z-10 border-r border-black/20" style={{ color: defenderColor }}>
                   <div className="flex items-center gap-1.5">
                     <span className="px-1 border" style={{ borderColor: defenderColor }}>#{rp.jersey_no}</span>
                     <span className="truncate max-w-[110px]" title={rp.players?.player_name}>{rp.players?.player_name}</span>
@@ -180,7 +180,7 @@ export default function PlayerDefenseMatrix({
       {hoverCell && hoverCell.count > 0 && (
         <div className="px-3 py-2 border-t-2 border-black bg-black text-white text-[10px] font-bold uppercase">
           <div className="flex items-center gap-2 border-b border-white/20 pb-1 mb-1.5">
-            <span style={{ color: '#FFD166' }} className="text-sm">{hoverCell.count}</span>
+            <span style={{ color: '#fdc300' }} className="text-sm">{hoverCell.count}</span>
             <span>{hoverCell.defName} → {hoverCell.attName}</span>
           </div>
           <div className="flex flex-wrap gap-1">
@@ -189,7 +189,7 @@ export default function PlayerDefenseMatrix({
               .sort((a, b) => (a.minute ?? 0) - (b.minute ?? 0))
               .map((d, i) => (
                 <span key={i} className="border border-white/30 px-1.5 py-0.5 bg-white/10 normal-case">
-                  <span className="text-[#FFD166]">{d.minute != null ? `${d.minute}'` : '?'}</span>
+                  <span className="text-[#fdc300]">{d.minute != null ? `${d.minute}'` : '?'}</span>
                   {' '}{d.action}{d.outcome && d.outcome !== 'Successful' ? ` · ${d.outcome}` : ''}
                 </span>
               ))}

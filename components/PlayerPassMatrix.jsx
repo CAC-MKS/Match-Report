@@ -17,7 +17,7 @@ export default function PlayerPassMatrix({
   events = [],
   lineups = [],
   teamId,
-  teamColor = '#0077B6',
+  teamColor = '#000000',
   teamName = 'Team',
 }) {
   const [hoverCell, setHoverCell] = useState(null)
@@ -78,7 +78,7 @@ export default function PlayerPassMatrix({
 
   if (rowPlayers.length === 0 || colPlayers.length === 0) {
     return (
-      <div className="border-4 border-dashed border-gray-200 p-6 text-center text-[10px] font-black uppercase text-gray-400">
+      <div className="border-4 border-dashed border-black/20 p-6 text-center text-[10px] font-black uppercase text-black/40">
         No completed passes for {teamName} in current filter range
       </div>
     )
@@ -90,14 +90,14 @@ export default function PlayerPassMatrix({
         <span>{teamName}</span>
         <span className="opacity-90 normal-case">passer → receiver</span>
       </div>
-      <div className="px-3 py-1.5 text-[9px] font-bold uppercase text-gray-500 border-b border-gray-200">
+      <div className="px-3 py-1.5 text-[9px] font-bold uppercase text-black/50 border-b border-black/20">
         {totalEvents} completed passes · max {maxCount} per pair
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-[10px] font-black uppercase">
           <thead>
-            <tr className="bg-gray-50 border-b-2 border-black">
-              <th className="px-2 py-1 text-left text-gray-500 sticky left-0 bg-gray-50 z-10">Passer ↓ / Receiver →</th>
+            <tr className="bg-white border-b-2 border-black">
+              <th className="px-2 py-1 text-left text-black/50 sticky left-0 bg-white z-10">Passer ↓ / Receiver →</th>
               {colPlayers.map(p => (
                 <th key={p.player_id} className="px-1.5 py-1 text-center min-w-[34px]" style={{ color: teamColor }} title={p.players?.player_name}>
                   #{p.jersey_no}
@@ -107,8 +107,8 @@ export default function PlayerPassMatrix({
           </thead>
           <tbody>
             {rowPlayers.map(rp => (
-              <tr key={rp.player_id} className="border-b border-gray-100">
-                <th className="px-2 py-1 text-left sticky left-0 bg-white z-10 border-r border-gray-200" style={{ color: teamColor }}>
+              <tr key={rp.player_id} className="border-b border-black/10">
+                <th className="px-2 py-1 text-left sticky left-0 bg-white z-10 border-r border-black/20" style={{ color: teamColor }}>
                   <div className="flex items-center gap-1.5">
                     <span className="px-1 border" style={{ borderColor: teamColor }}>#{rp.jersey_no}</span>
                     <span className="truncate max-w-[110px]" title={rp.players?.player_name}>{rp.players?.player_name}</span>
@@ -121,7 +121,7 @@ export default function PlayerPassMatrix({
                   return (
                     <td
                       key={cp.player_id}
-                      className={`px-1 py-1 text-center min-w-[34px] cursor-default transition-colors ${isHover ? 'outline outline-2 outline-black' : ''} ${isSelf ? 'bg-gray-100 text-gray-300' : ''}`}
+                      className={`px-1 py-1 text-center min-w-[34px] cursor-default transition-colors ${isHover ? 'outline outline-2 outline-black' : ''} ${isSelf ? 'bg-black/5 text-black/30' : ''}`}
                       style={{ backgroundColor: isSelf ? undefined : cellBg(c) }}
                       onMouseEnter={() => setHoverCell({ row: rp.player_id, col: cp.player_id, count: c, passerName: rp.players?.player_name, recvName: cp.players?.player_name })}
                       onMouseLeave={() => setHoverCell(null)}
@@ -138,7 +138,7 @@ export default function PlayerPassMatrix({
       {hoverCell && hoverCell.count > 0 && (
         <div className="px-3 py-2 border-t-2 border-black bg-black text-white text-[10px] font-bold uppercase">
           <div className="flex items-center gap-2 border-b border-white/20 pb-1 mb-1.5">
-            <span style={{ color: '#FFD166' }} className="text-sm">{hoverCell.count}</span>
+            <span style={{ color: '#fdc300' }} className="text-sm">{hoverCell.count}</span>
             <span>{hoverCell.passerName} → {hoverCell.recvName}</span>
           </div>
           <div className="flex flex-wrap gap-1">
@@ -147,7 +147,7 @@ export default function PlayerPassMatrix({
               .sort((a, b) => (a.minute ?? 0) - (b.minute ?? 0))
               .map((d, i) => (
                 <span key={i} className="border border-white/30 px-1.5 py-0.5 bg-white/10 normal-case">
-                  <span className="text-[#FFD166]">{d.minute != null ? `${d.minute}'` : '?'}</span>
+                  <span className="text-[#fdc300]">{d.minute != null ? `${d.minute}'` : '?'}</span>
                   {' '}{d.action}{d.outcome !== 'Successful' ? ` · ${d.outcome}` : ''}
                 </span>
               ))}

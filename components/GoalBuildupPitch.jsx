@@ -5,26 +5,49 @@ import { drawPitchMarkings } from './pitch/PitchDrawing.js'
 import { PITCH_CONFIG } from '../lib/pitchConfig.js'
 import { teamHex } from '../lib/teamColor.js'
 
-const ACTION_COLORS = {
-  'Pass':            '#3b82f6',
-  'Through Ball':    '#8b5cf6',
-  'Carry':           '#06b6d4',
-  'Dribble':         '#0ea5e9',
-  'Shoot':           '#ef4444',
-  'Cross':           '#f59e0b',
-  'Pass Intercept':  '#84cc16',
-  'Standing Tackle': '#84cc16',
-  'Sliding Tackle':  '#84cc16',
-  'Block':           '#eab308',
-  'Save':            '#f97316',
-  'Clearance':       '#10b981',
-  'Pressure':        '#fb923c',
-  'Ball Control':    '#94a3b8',
-  'Aerial Duel':     '#a855f7',
-  'Discipline':      '#dc2626',
+// Color no longer encodes action type (4-color palette can't carry 15
+// categories on its own) — action is now told apart by marker SHAPE, while
+// color is reserved for team identity (ring) and the goal highlight.
+const ACTION_SHAPE = {
+  'Pass':            'circle',
+  'Through Ball':    'circle',
+  'Carry':           'circle',
+  'Dribble':         'circle',
+  'Cross':           'circle',
+  'Shoot':           'circle',
+  'Pass Intercept':  'square',
+  'Standing Tackle': 'square',
+  'Sliding Tackle':  'square',
+  'Block':           'square',
+  'Clearance':       'square',
+  'Pressure':        'square',
+  'Aerial Duel':     'triangle',
+  'Save':            'triangle',
+  'Ball Control':    'triangle',
+  'Discipline':      'diamond',
 }
 
-const colorOf = (e) => ACTION_COLORS[e.action] || '#64748b'
+const shapeOf = (e) => ACTION_SHAPE[e.action] || 'circle'
+
+function drawMarkerShape(ctx, shape, cx, cy, r) {
+  ctx.beginPath()
+  if (shape === 'square') {
+    ctx.rect(cx - r * 0.85, cy - r * 0.85, r * 1.7, r * 1.7)
+  } else if (shape === 'triangle') {
+    ctx.moveTo(cx, cy - r * 1.05)
+    ctx.lineTo(cx + r * 0.95, cy + r * 0.75)
+    ctx.lineTo(cx - r * 0.95, cy + r * 0.75)
+    ctx.closePath()
+  } else if (shape === 'diamond') {
+    ctx.moveTo(cx, cy - r)
+    ctx.lineTo(cx + r, cy)
+    ctx.lineTo(cx, cy + r)
+    ctx.lineTo(cx - r, cy)
+    ctx.closePath()
+  } else {
+    ctx.arc(cx, cy, r, 0, Math.PI * 2)
+  }
+}
 
 function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 1.5, alpha = 0.9) {
   const headLen = Math.max(6, lineWidth * 3)
@@ -106,10 +129,10 @@ export default function GoalBuildupPitch({ events = [], lineups = [], isFutsal =
       const a = events[i], b = events[i + 1]
       if (a.start_x == null || a.start_y == null || b.start_x == null || b.start_y == null) continue
       ctx.save()
-      ctx.strokeStyle = '#94a3b8'
+      ctx.strokeStyle = '#000000'
       ctx.lineWidth = 1
       ctx.setLineDash([3, 3])
-      ctx.globalAlpha = 0.5
+      ctx.globalAlpha = 0.3
       ctx.beginPath()
       ctx.moveTo(scaleX(a.start_x), scaleY(a.start_y))
       ctx.lineTo(scaleX(b.start_x), scaleY(b.start_y))
@@ -122,17 +145,17 @@ export default function GoalBuildupPitch({ events = [], lineups = [], isFutsal =
       const sX = scaleX(e.start_x), sY = scaleY(e.start_y)
       const isGoal = i === events.length - 1
       const isHovered = hover === i
-      const color = colorOf(e)
-      // Team ring color: MKS always green, opponent gray, regardless of home/away.
+      const shape = shapeOf(e)
+      // Team ring color: MKS always green, opponent black, regardless of home/away.
       const teamColor = e.team_id == null ? null : teamHex(e.team_id)
 
-      // Arrow from start → end where applicable
+      // Arrow from start → end where applicable — colored by team, not action.
       const hasEnd = e.end_x != null && e.end_y != null && (
         e.action === 'Pass' || e.action === 'Through Ball' ||
         e.action === 'Carry' || e.action === 'Dribble' || e.action === 'Shoot'
       )
       if (hasEnd) {
-        drawArrow(ctx, sX, sY, scaleX(e.end_x), scaleY(e.end_y), color, isHovered ? 2.5 : 1.4, isHovered ? 0.95 : 0.65)
+        drawArrow(ctx, sX, sY, scaleX(e.end_x), scaleY(e.end_y), teamColor || '#000000', isHovered ? 2.5 : 1.4, isHovered ? 0.95 : 0.65)
       }
 
       // Outer team ring
@@ -145,16 +168,16 @@ export default function GoalBuildupPitch({ events = [], lineups = [], isFutsal =
         ctx.stroke()
       }
 
-      // Numbered start marker
-      ctx.beginPath()
-      ctx.arc(sX, sY, r, 0, Math.PI * 2)
-      ctx.fillStyle = isGoal ? '#FFD166' : '#fff'
+      // Numbered start marker — shape encodes action category, fill/stroke is
+      // just white/black (goal gets the gold highlight fill).
+      drawMarkerShape(ctx, isGoal ? 'circle' : shape, sX, sY, r)
+      ctx.fillStyle = isGoal ? '#fdc300' : '#fff'
       ctx.fill()
-      ctx.strokeStyle = isGoal ? '#000' : color
+      ctx.strokeStyle = '#000'
       ctx.lineWidth = isGoal ? 3 : (isHovered ? 3 : 2)
       ctx.stroke()
 
-      ctx.fillStyle = isGoal ? '#000' : color
+      ctx.fillStyle = '#000'
       ctx.font = `bold ${isGoal ? 11 : 10}px monospace`
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
@@ -202,21 +225,21 @@ export default function GoalBuildupPitch({ events = [], lineups = [], isFutsal =
         const minuteVal = hovered.match_minute ?? Math.floor((hovered.match_time_seconds || 0) / 60)
         const teamColor = hovered.team_id == null ? null : teamHex(hovered.team_id)
         return (
-          <div className="absolute top-2 right-2 bg-black text-white border-2 border-[#FFD166] px-3 py-2 text-[10px] font-black uppercase shadow-[3px_3px_0px_0px_#FFD166] pointer-events-none min-w-[200px]">
-            <div className="text-[#FFD166] mb-1 border-b border-white/20 pb-1">
+          <div className="absolute top-2 right-2 bg-black text-white border-2 border-[#fdc300] px-3 py-2 text-[10px] font-black uppercase shadow-[3px_3px_0px_0px_#fdc300] pointer-events-none min-w-[200px]">
+            <div className="text-[#fdc300] mb-1 border-b border-white/20 pb-1">
               {hover === events.length - 1 ? '⚽ GOAL' : `Action ${hover + 1}`} · {minuteVal}'
             </div>
             <div className="space-y-0.5">
               {playerLabel && (
                 <div>
-                  <span className="text-gray-400">Player:</span>{' '}
+                  <span className="text-white/50">Player:</span>{' '}
                   {teamColor && <span className="inline-block w-2 h-2 mr-1" style={{ backgroundColor: teamColor }} />}
                   {playerLabel}
                 </div>
               )}
-              <div><span className="text-gray-400">Action:</span> {hovered.action || '?'}</div>
-              {hovered.outcome && <div><span className="text-gray-400">Outcome:</span> {hovered.outcome}</div>}
-              {hovered.type && hovered.type !== 'NA' && <div><span className="text-gray-400">Type:</span> {hovered.type}</div>}
+              <div><span className="text-white/50">Action:</span> {hovered.action || '?'}</div>
+              {hovered.outcome && <div><span className="text-white/50">Outcome:</span> {hovered.outcome}</div>}
+              {hovered.type && hovered.type !== 'NA' && <div><span className="text-white/50">Type:</span> {hovered.type}</div>}
             </div>
           </div>
         )

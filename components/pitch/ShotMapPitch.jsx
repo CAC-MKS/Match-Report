@@ -19,14 +19,15 @@ export default function ShotMapPitch({ shots, teamName, isHome, lineups, isFutsa
     return 4 + val * 14
   }
 
-  // Color of the end marker / dotted line per shot outcome
+  // Color of the end marker / dotted line per shot outcome — exactly 4
+  // outcomes map onto the 4-color palette 1:1, no extra dimension needed.
   const OUTCOME_COLORS = {
-    'Goal':       '#16a34a',  // green
-    'Save':       '#f97316',  // orange
-    'Off-Target': '#ef4444',  // red
-    'Block':      '#eab308',  // yellow
+    'Goal':       '#006032',  // green — success
+    'Save':       '#000000',  // black — stopped, no goal
+    'Off-Target': '#000000',  // black — missed
+    'Block':      '#fdc300',  // gold — blocked, notable defensive moment
   }
-  const getOutcomeColor = (s) => OUTCOME_COLORS[s.outcome] || '#64748b'
+  const getOutcomeColor = (s) => OUTCOME_COLORS[s.outcome] || '#000000'
 
   const drawPitch = (ctx, w, h) => {
     const pad = 30
@@ -37,7 +38,7 @@ export default function ShotMapPitch({ shots, teamName, isHome, lineups, isFutsa
 
     drawPitchMarkings(ctx, w, h, isFutsal, PITCH_CONFIG)
 
-    const primaryColor = teamId != null ? teamHex(teamId) : (isHome ? '#0077B6' : '#D90429')
+    const primaryColor = teamId != null ? teamHex(teamId) : '#000000'
     const sortedShots = [...shots].sort((a, b) => (parseFloat(b.xg) || 0) - (parseFloat(a.xg) || 0))
 
     // First pass: dotted trajectory + end-point markers — ONLY for the
@@ -183,7 +184,7 @@ export default function ShotMapPitch({ shots, teamName, isHome, lineups, isFutsa
 
   return (
     <div ref={containerRef} className="flex-1 min-w-[300px] border-4 border-black bg-white relative cursor-crosshair">
-      <div className={`absolute top-2 left-2 ${teamId != null ? teamBgClass(teamId) : (isHome ? 'bg-[#0077B6]' : 'bg-[#D90429]')} text-white border-2 border-black px-2 py-1 text-[10px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] z-10`}>
+      <div className={`absolute top-2 left-2 ${teamId != null ? teamBgClass(teamId) : 'bg-black'} text-white border-2 border-black px-2 py-1 text-[10px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] z-10`}>
         {teamName}
       </div>
       <canvas
@@ -196,20 +197,20 @@ export default function ShotMapPitch({ shots, teamName, isHome, lineups, isFutsa
       />
       {tooltip.visible && tooltip.shot && (
         <div
-          className={`absolute z-50 bg-[#FFD166] border-2 border-black p-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] pointer-events-none min-w-[180px] transition-all duration-75 ${tooltip.transform}`}
+          className={`absolute z-50 bg-[#fdc300] border-2 border-black p-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] pointer-events-none min-w-[180px] transition-all duration-75 ${tooltip.transform}`}
           style={{ left: tooltip.x, top: tooltip.y }}
         >
           <div className="text-sm font-black uppercase border-b-2 border-black pb-1 mb-2">
             #{lineups.find(l => l.player_id === tooltip.shot.player_id)?.jersey_no || '-'} {getPlayerName(tooltip.shot.player_id)}
           </div>
           <div className="space-y-1 text-xs font-bold leading-tight">
-            <p><span className="text-gray-600">xG Value:</span> {parseFloat(tooltip.shot.xg || 0).toFixed(2)}</p>
-            <p><span className="text-gray-600">Outcome:</span> {tooltip.shot.outcome}</p>
-            {tooltip.shot.type && tooltip.shot.type !== 'NA' && <p><span className="text-gray-600">Type:</span> {tooltip.shot.type}</p>}
+            <p><span className="text-black/60">xG Value:</span> {parseFloat(tooltip.shot.xg || 0).toFixed(2)}</p>
+            <p><span className="text-black/60">Outcome:</span> {tooltip.shot.outcome}</p>
+            {tooltip.shot.type && tooltip.shot.type !== 'NA' && <p><span className="text-black/60">Type:</span> {tooltip.shot.type}</p>}
           </div>
         </div>
       )}
-      <div className="border-t-2 border-black px-3 py-1.5 bg-[#f1f5f9] text-[9px] font-black uppercase tracking-widest text-gray-500 flex items-center justify-center gap-2">
+      <div className="border-t-2 border-black px-3 py-1.5 bg-white text-[9px] font-black uppercase tracking-widest text-black/50 flex items-center justify-center gap-2">
         <span>Attack Direction →</span>
       </div>
     </div>

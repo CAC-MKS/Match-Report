@@ -5,31 +5,34 @@ import { drawPitchMarkings } from './PitchDrawing.js'
 import { PITCH_CONFIG } from '../../lib/pitchConfig.js'
 import { teamBgClass, isMksTeam } from '../../lib/teamColor.js'
 
+// Marker SHAPE (see drawSymbol below) already tells action apart, so color
+// here only needs to carry outcome sentiment on the 4-color palette:
+// green = success, gold = notable/highlight, black = fail/neutral.
 const OUTCOME_COLORS = {
   // Pass outcomes
-  'Successful':  '#22c55e',  // green
-  'Key Pass':    '#8b5cf6',  // purple
-  'Assist':      '#0ea5e9',  // sky blue
-  'Missed':      '#ef4444',  // red
-  'Intercepted': '#f97316',  // orange
-  'Off-Side':    '#eab308',  // yellow
+  'Successful':  '#006032',  // green — success
+  'Key Pass':    '#fdc300',  // gold — highlight
+  'Assist':      '#fdc300',  // gold — highlight
+  'Missed':      '#000000',  // black — fail
+  'Intercepted': '#000000',  // black — fail
+  'Off-Side':    '#000000',  // black — fail
   // Other / non-pass outcomes
-  'Goal':        '#16a34a',
-  'Save':        '#f97316',
-  'Off-Target':  '#ef4444',
-  'Block':       '#f59e0b',
-  'Foul':        '#dc2626',
-  'Foul Won':    '#84cc16',
-  'Unsuccessful':'#94a3b8',
+  'Goal':        '#006032',  // green — success
+  'Save':        '#000000',  // black — fail (for the shooting side)
+  'Off-Target':  '#000000',  // black — fail
+  'Block':       '#000000',  // black — fail
+  'Foul':        '#000000',  // black — fail
+  'Foul Won':    '#006032',  // green — favorable
+  'Unsuccessful':'#000000',  // black — fail
 }
 
 export const PASS_OUTCOME_LEGEND = [
-  ['Successful',  '#22c55e'],
-  ['Key Pass',    '#8b5cf6'],
-  ['Assist',      '#0ea5e9'],
-  ['Missed',      '#ef4444'],
-  ['Intercepted', '#f97316'],
-  ['Off-Side',    '#eab308'],
+  ['Successful',  '#006032'],
+  ['Key Pass',    '#fdc300'],
+  ['Assist',      '#fdc300'],
+  ['Missed',      '#000000'],
+  ['Intercepted', '#000000'],
+  ['Off-Side',    '#000000'],
 ]
 
 function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 1.5) {
@@ -51,7 +54,7 @@ function drawArrow(ctx, x1, y1, x2, y2, color, lineWidth = 1.5) {
 }
 
 function drawSymbol(ctx, x, y, action, outcome, size) {
-  const color = OUTCOME_COLORS[outcome] || '#64748b'
+  const color = OUTCOME_COLORS[outcome] || '#000000'
   ctx.strokeStyle = color
   ctx.fillStyle = color
   ctx.lineWidth = 1.5
@@ -126,8 +129,11 @@ export default function HeatmapPitch({ events, teamName, isHome, isFutsal = true
   const pitchWidth = cfg.width
   const pitchHeight = cfg.height
 
-  // MKS green (#006032) vs opponent gray (#4B5563), decimal RGB for canvas gradients
-  const primaryRGB = teamId != null ? (isMksTeam(teamId) ? '0, 96, 50' : '75, 85, 99') : (isHome ? '0, 119, 182' : '217, 4, 41')
+  // Single-hue intensity tint for the heat blobs below: MKS green
+  // (#006032 = "0, 96, 50"), everyone else / unresolved team = black
+  // ("0, 0, 0"). Heat itself is expressed by alpha layering (see the
+  // radial-gradient stops in drawPitch), never by varying hue.
+  const primaryRGB = teamId != null && isMksTeam(teamId) ? '0, 96, 50' : '0, 0, 0'
 
   const drawPitch = (ctx, w, h) => {
     drawPitchMarkings(ctx, w, h, isFutsal, PITCH_CONFIG)
@@ -165,7 +171,7 @@ export default function HeatmapPitch({ events, teamName, isHome, isFutsal = true
         if (hasEnd && (e.action === 'Pass' || e.action === 'Through Ball' || e.action === 'Dribble' || e.action === 'Carry')) {
           const ex = scaleX(e.end_x)
           const ey = scaleY(e.end_y)
-          const color = OUTCOME_COLORS[e.outcome] || '#64748b'
+          const color = OUTCOME_COLORS[e.outcome] || '#000000'
           drawArrow(ctx, sx, sy, ex, ey, color, 1.2)
         } else {
           drawSymbol(ctx, sx, sy, e.action, e.outcome, symSize)
@@ -191,11 +197,11 @@ export default function HeatmapPitch({ events, teamName, isHome, isFutsal = true
 
   return (
     <div ref={containerRef} className="flex-1 min-w-[300px] border-4 border-black bg-white relative">
-      <div className={`absolute top-2 left-2 ${teamId != null ? teamBgClass(teamId) : (isHome ? 'bg-[#0077B6]' : 'bg-[#D90429]')} text-white border-2 border-black px-2 py-1 text-[10px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] z-10`}>
+      <div className={`absolute top-2 left-2 ${teamId != null ? teamBgClass(teamId) : 'bg-black'} text-white border-2 border-black px-2 py-1 text-[10px] font-black uppercase shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] z-10`}>
         {teamName}
       </div>
       <canvas ref={canvasRef} className="w-full block" />
-      <div className="border-t-2 border-black px-3 py-1.5 bg-[#f1f5f9] text-[9px] font-black uppercase tracking-widest text-gray-500 flex items-center justify-center gap-2">
+      <div className="border-t-2 border-black px-3 py-1.5 bg-white text-[9px] font-black uppercase tracking-widest text-black/50 flex items-center justify-center gap-2">
         <span>Attack Direction →</span>
       </div>
     </div>

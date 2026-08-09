@@ -9,9 +9,9 @@ module.exports = {
       colors: {
         mks: {
           green: '#006032',
-          gold: '#FCC300',
+          gold: '#fdc300',
         },
-        opponent: '#4B5563',
+        opponent: '#000000',
       },
     },
   },
