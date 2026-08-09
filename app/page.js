@@ -14,7 +14,6 @@ export default function HomePage() {
   const [tournaments, setTournaments] = useState([])
   const [loading, setLoading] = useState(true)
   const [tournamentFilter, setTournamentFilter] = useState('ALL')
-  const [sportFilter, setSportFilter] = useState('ALL')
 
   useEffect(() => {
     const fetchData = async () => {
@@ -46,12 +45,8 @@ export default function HomePage() {
     if (tournamentFilter !== 'ALL') {
       result = result.filter(m => m.tournament_id === tournamentFilter)
     }
-    if (sportFilter !== 'ALL') {
-      const isFutsal = sportFilter === 'FUTSAL'
-      result = result.filter(m => m.is_futsal === isFutsal)
-    }
     return result
-  }, [matches, tournamentFilter, sportFilter])
+  }, [matches, tournamentFilter])
 
   return (
     <div className="min-h-screen bg-white font-mono">
@@ -100,15 +95,6 @@ export default function HomePage() {
               <option key={tr.tournament_id} value={tr.tournament_id}>{tr.tournament_name}</option>
             ))}
           </select>
-          <select
-            className="bg-white border-2 border-black p-2 font-black uppercase text-sm shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] focus:outline-none cursor-pointer min-w-[160px]"
-            value={sportFilter}
-            onChange={(e) => setSportFilter(e.target.value)}
-          >
-            <option value="ALL">{t('allSports')}</option>
-            <option value="FUTSAL">{t('futsal')}</option>
-            <option value="FOOTBALL">{t('football')}</option>
-          </select>
           <span className="text-xs font-black uppercase text-black/60 ml-auto">
             {filteredMatches.length} {filteredMatches.length !== 1 ? t('matchCountPlural') : t('matchCountSingular')}
           </span>
@@ -132,9 +118,6 @@ export default function HomePage() {
                 <div className="flex items-center gap-2 mb-4">
                   <span className="bg-[#fdc300] border-2 border-black px-2 py-1 text-[10px] font-black uppercase">
                     {m.tournament_name || 'CAC'}
-                  </span>
-                  <span className={`border-2 border-black px-2 py-1 text-[10px] font-black uppercase ${m.is_futsal ? 'bg-[#006032] text-white' : 'bg-black text-white'}`}>
-                    {m.is_futsal ? t('futsal') : t('football')}
                   </span>
                 </div>
 
