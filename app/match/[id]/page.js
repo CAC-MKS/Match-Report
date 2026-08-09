@@ -1499,11 +1499,12 @@ export default function MatchReportPage() {
   return (
     <div className="min-h-screen bg-white font-mono overflow-x-hidden">
       {/* Header */}
-      <header className="bg-black text-white p-4 flex justify-between items-center sticky top-0 z-50">
+      <header className="bg-mks-green text-white p-4 flex justify-between items-center sticky top-0 z-50">
         <div className="flex items-center gap-4">
-          <Link href="/" className="hover:text-[#FFD166] flex items-center gap-1">
+          <Link href="/" className="hover:text-mks-gold flex items-center gap-1">
             <ChevronLeft size={28} />
           </Link>
+          <img src="/mks-crest.png" alt="MKS Podlasie" className="h-9 w-auto shrink-0 hidden sm:block" />
           <div>
             <h1 className="text-lg font-black uppercase tracking-widest truncate max-w-[200px] md:max-w-none">
               {match.home_team?.team_name} vs {match.away_team?.team_name}

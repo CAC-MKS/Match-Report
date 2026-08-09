@@ -56,15 +56,18 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#f8fafc] font-mono">
       {/* Header */}
-      <header className="bg-black text-white p-6 border-b-4 border-black">
+      <header className="bg-mks-green text-white p-6 border-b-4 border-black">
         <div className="max-w-7xl mx-auto flex justify-between items-start">
-          <div>
-            <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none">
-              {t('welcomeTo')} <a href="https://calcioac.com" target="_blank" rel="noreferrer" className="hover:text-[#FFD166] transition-colors">CAC</a> {t('matchReport')}
-            </h1>
-            <p className="text-[#06D6A0] font-black uppercase tracking-[0.3em] text-xs mt-2">
-              <a href="https://calcioac.com" target="_blank" rel="noreferrer" className="hover:text-white transition-colors">{t('cacAnalytics')}</a>
-            </p>
+          <div className="flex items-center gap-4">
+            <img src="/mks-crest.png" alt="MKS Podlasie Sokołów Podlaski" className="h-16 w-auto shrink-0" />
+            <div>
+              <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tighter leading-none">
+                MKS Podlasie Sokołów Podlaski
+              </h1>
+              <p className="text-mks-gold font-black uppercase tracking-[0.2em] text-xs mt-2">
+                {t('matchReport')} &middot; <a href="https://calcioac.com" target="_blank" rel="noreferrer" className="hover:text-white transition-colors underline decoration-dotted">{t('poweredByCac')}</a>
+              </p>
+            </div>
           </div>
           <div className="flex items-center border-2 border-white/40 overflow-hidden text-[10px] font-black uppercase shrink-0">
             {['en', 'pl'].map(l => (
